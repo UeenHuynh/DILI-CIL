@@ -1,0 +1,8 @@
+canon_smiles,compound_name,fda_dilirank_concern,fda_resolved_binary_label,resolvable_via_fda,decision
+Cc1ncc([N+](=O)[O-])n1CCO,Metronidazole,vLess-DILI-concern,1.0,True,ADD BACK with FDA label
+O=[N+]([O-])O[C@H]1CO[C@H]2[C@@H]1OC[C@H]2O[N+](=O)[O-],Isosorbide Dinitrate,vNo-DILI-concern,0.0,True,ADD BACK with FDA label
+CO/N=C(\C(=O)N[C@@H]1C(=O)N2C(C(=O)O)=CCS[C@H]12)c1csc(N)n1,Ceftizoxime sodium,Ambiguous-DILI-concern,,False,EXCLUDE (FDA itself Ambiguous / not found)
+COCCCC/C(=N\OCCN)c1ccc(C(F)(F)F)cc1,Fluvoxamine maleate,Ambiguous-DILI-concern,,False,EXCLUDE (FDA itself Ambiguous / not found)
+O=C(O)CN(CCN(CC(=O)O)CC(=O)O)CCN(CC(=O)O)CC(=O)O,Diethylenetriaminepentaacetic acid (DTPA),NOT FOUND in DILIRank (exact name),,False,EXCLUDE (FDA itself Ambiguous / not found)
+O=C1NC(c2ccccc2)(c2ccccc2)C(=O)N1COP(=O)(O)O,Fosphenytoin sodium,vMost-DILI-concern,1.0,True,ADD BACK with FDA label
+c1cnc2cc3c(cc2n1)[C@@H]1CNC[C@H]3C1,Varenicline tartrate,vLess-DILI-concern,1.0,True,ADD BACK with FDA label

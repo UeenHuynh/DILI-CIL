@@ -1,0 +1,18 @@
+canon,label,sources,fda_verified,compound_name,dili_concern_norm,fda_binary,_merge
+CC(=O)Nc1nnc(S(N)(=O)=O)s1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Acetazolamide,vMost-DILI-concern,1.0,both
+CC(=O)Oc1ccccc1C(=O)Nc1ncc([N+](=O)[O-])s1,1,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Nitazoxanide,vNo-DILI-concern,0.0,both
+CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Isotretinoin,vMost-DILI-concern,1.0,both
+CC(OC(=O)NCC1(CC(=O)O)CCCCC1)OC(=O)C(C)C,1,Wang_DMFPGA_1888,False,Gabapentin enacarbil,vNo-DILI-concern,0.0,both
+CC1=NN(c2ccccc2)C(=O)C1,1,Wang_DMFPGA_1888,False,Edaravone,vNo-DILI-concern,0.0,both
+CCCCNc1ccc(C(=O)OCCOCCOCCOCCOCCOCCOCCOCCOCCOC)cc1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Benzonatate,vLess-DILI-concern,1.0,both
+CN(CCOc1ccc(NS(C)(=O)=O)cc1)CCc1ccc(NS(C)(=O)=O)cc1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Dofetilide,vLess-DILI-concern,1.0,both
+Cc1cc(C)cc(OCC2CNC(=O)O2)c1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Metaxalone,vLess-DILI-concern,1.0,both
+Cc1nc2n(c(=O)c1CCN1CCC(c3noc4cc(F)ccc34)CC1)CCCC2O,0,Wang_DMFPGA_1888,False,Paliperidone,vLess-DILI-concern,1.0,both
+Nc1nc(Cl)nc2c1ncn2C1CC(O)C(CO)O1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Cladribine,vLess-DILI-concern,1.0,both
+O=C(O)c1cc(=O)c2c(OCC(O)COc3cccc4oc(C(=O)O)cc(=O)c34)cccc2o1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Cromoglicate,vLess-DILI-concern,1.0,both
+O=C(c1cc(Cc2n[nH]c(=O)c3ccccc23)ccc1F)N1CCN(C(=O)C2CC2)CC1,0,Wang_DMFPGA_1888,False,Olaparib,vLess-DILI-concern,1.0,both
+O=C1CCc2ccc(OCCCCN3CCN(c4cccc(Cl)c4Cl)CC3)cc2N1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Aripiprazole,vLess-DILI-concern,1.0,both
+O=C1CN=C(c2ccccc2Cl)c2cc([N+](=O)[O-])ccc2N1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Clonazepam,vLess-DILI-concern,1.0,both
+O=C1Nc2ccc(Cl)cc2C(c2ccccc2Cl)=NC1O,0,Wang_DMFPGA_1888,False,Lorazepam,vLess-DILI-concern,1.0,both
+O=NN(CCCl)C(=O)NC1CCCCC1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Lomustine,vLess-DILI-concern,1.0,both
+S=P(N1CC1)(N1CC1)N1CC1,0,DeepGPT-DILI_1527|Wang_DMFPGA_1888,False,Thiotepa,vLess-DILI-concern,1.0,both

@@ -1,0 +1,12 @@
+Total: (2080, 16092) positive: 1243 negative: 837
+Fold 1: AUC=0.7754 ACC=0.7284 PREC=0.7378 REC=0.8474  (30.3s)
+Fold 2: AUC=0.7619 ACC=0.7236 PREC=0.7393 REC=0.8313  (36.4s)
+Fold 3: AUC=0.7612 ACC=0.7260 PREC=0.7567 REC=0.7992  (35.1s)
+Fold 4: AUC=0.7632 ACC=0.7452 PREC=0.7500 REC=0.8589  (22.1s)
+Fold 5: AUC=0.7737 ACC=0.7188 PREC=0.7472 REC=0.7984  (22.8s)
+
+=== 5-fold CV summary (mean ± std) ===
+auc: 0.7671 ± 0.0069
+acc: 0.7284 ± 0.0101
+precision: 0.7462 ± 0.0078
+recall: 0.8270 ± 0.0276

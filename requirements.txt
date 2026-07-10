@@ -1,0 +1,10 @@
+numpy==2.5.1
+openpyxl==3.1.5
+padelpy==0.1.16
+pandas==3.0.3
+pyarrow==25.0.0
+rdkit==2026.3.3
+requests==2.34.2
+scikit-learn==1.9.0
+tqdm==4.68.4
+xgboost==3.3.0

@@ -1,0 +1,1131 @@
+ltkb_id,compound_name,dili_concern,y_dili_practical,y_dili_conservative,LTKBID,CompoundName,SeverityClass,LabelSection,vDILI-Concern,Comment,CID,MolecularFormula,MolecularWeight,SMILES,ConnectivitySMILES,InChI,InChIKey,IUPACName,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount,pubchem_status,pubchem_error,XLogP,CanonicalSMILES,IsomericSMILES
+LT01402,Abatacept,vLess-DILI-concern,1.0,,LT01402,Abatacept,0,No match,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01330,Abciximab,vNo-DILI-concern,0.0,0.0,LT01330,Abciximab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01387,Adalimumab,vLess-DILI-concern,1.0,,LT01387,Adalimumab,7,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02385,Agalsidase beta,vNo-DILI-concern,0.0,0.0,LT02385,Agalsidase beta,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01319,Aldesleukin,Ambiguous-DILI-concern,,,LT01319,Aldesleukin,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01364,Alemtuzumab,vLess-DILI-concern,1.0,,LT01364,Alemtuzumab,0,No match,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01404,Alglucosidase alfa,vNo-DILI-concern,0.0,0.0,LT01404,Alglucosidase alfa,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01315,Alteplase,vNo-DILI-concern,0.0,0.0,LT01315,Alteplase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01373,Anakinra,vLess-DILI-concern,1.0,,LT01373,Anakinra,0,No match,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01442,Antithymocyte globulin,Ambiguous-DILI-concern,,,LT01442,Antithymocyte globulin,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01303,Asparaginase,vMost-DILI-concern,1.0,1.0,LT01303,Asparaginase,7,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01346,Basiliximab,vNo-DILI-concern,0.0,0.0,LT01346,Basiliximab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01276,Benzylpenicilloyl polylysine,vNo-DILI-concern,0.0,0.0,LT01276,Benzylpenicilloyl polylysine,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01390,Bevacizumab,vNo-DILI-concern,0.0,0.0,LT01390,Bevacizumab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01305,Botulinum toxin type a,vNo-DILI-concern,0.0,0.0,LT01305,Botulinum toxin type a,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01356,Botulinum toxin type b,vNo-DILI-concern,0.0,0.0,LT01356,Botulinum toxin type b,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02432,Canakinumab,vLess-DILI-concern,1.0,,LT02432,Canakinumab,3,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03648,Casimersen,vNo-DILI-concern,0.0,0.0,LT03648,Casimersen,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01412,Certolizumab pegol,vLess-DILI-concern,1.0,,LT01412,Certolizumab pegol,4,Adverse reactions,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01389,Cetuximab,vNo-DILI-concern,0.0,0.0,LT01389,Cetuximab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00328,Cholestyramine,Ambiguous-DILI-concern,,,LT00328,Cholestyramine,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01082,Choriogonadotropin alfa,Ambiguous-DILI-concern,,,LT01082,Choriogonadotropin alfa,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01080,Colesevelam hydrochloride,Ambiguous-DILI-concern,,,LT01080,Colesevelam hydrochloride,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02430,Crofelemer,Ambiguous-DILI-concern,,,LT02430,Crofelemer,4,Adverse reactions,Ambiguous-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03562,Dalbavancin hydrochloride,Ambiguous-DILI-concern,,,LT03562,Dalbavancin hydrochloride,3,Warnings & precautions,Ambiguous-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00961,Dalteparin sodium,vLess-DILI-concern,1.0,,LT00961,Dalteparin sodium,3,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01374,Darbepoetin alfa,vLess-DILI-concern,1.0,,LT01374,Darbepoetin alfa,0,No match,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03655,Dasiglucagon hydrochloride,vNo-DILI-concern,0.0,0.0,LT03655,Dasiglucagon hydrochloride,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01774,Defibrotide sodium,vNo-DILI-concern,0.0,0.0,LT01774,Defibrotide sodium,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01347,Denileukin diftitox,Ambiguous-DILI-concern,,,LT01347,Denileukin diftitox,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00695,Dermatan,vMost-DILI-concern,1.0,1.0,LT00695,Dermatan,8,Discontinued,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01414,Eculizumab,vLess-DILI-concern,1.0,,LT01414,Eculizumab,0,No match,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00954,Enoxaparin sodium,vLess-DILI-concern,1.0,,LT00954,Enoxaparin sodium,3,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01353,Etanercept,vLess-DILI-concern,1.0,,LT01353,Etanercept,3,Warnings & precautions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03675,Eteplirsen,vNo-DILI-concern,0.0,0.0,LT03675,Eteplirsen,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00967,Ferumoxides,vNo-DILI-concern,0.0,0.0,LT00967,Ferumoxides,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00966,Ferumoxsil,vNo-DILI-concern,0.0,0.0,LT00966,Ferumoxsil,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01320,Filgrastim,vLess-DILI-concern,1.0,,LT01320,Filgrastim,1,Adverse reactions,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01953,Follitropin alfa/beta,Ambiguous-DILI-concern,,,LT01953,Follitropin alfa/beta,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01401,Galsulfase,vNo-DILI-concern,0.0,0.0,LT01401,Galsulfase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00477,Gemtuzumab ozogamicin,vMost-DILI-concern,1.0,1.0,LT00477,Gemtuzumab ozogamicin,8,Box warning,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03686,Givosiran sodium,vLess-DILI-concern,1.0,,LT03686,Givosiran sodium,3,Warnings & precautions,vLess-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00985,Glatiramer acetate,vLess-DILI-concern,1.0,,LT00985,Glatiramer acetate,3,Adverse reactions,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01419,Golimumab,Ambiguous-DILI-concern,,,LT01419,Golimumab,8,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03688,Golodirsen,vNo-DILI-concern,0.0,0.0,LT03688,Golodirsen,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02382,Hetastarch,vNo-DILI-concern,0.0,0.0,LT02382,Hetastarch,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00725,Hyaluronidase,vNo-DILI-concern,0.0,0.0,LT00725,Hyaluronidase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02913,Hyaluronidase recombinant human,vNo-DILI-concern,0.0,0.0,LT02913,Hyaluronidase recombinant human,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01378,Ibritumomab tiuxetan,vNo-DILI-concern,0.0,0.0,LT01378,Ibritumomab tiuxetan,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01409,Idursulfase,vNo-DILI-concern,0.0,0.0,LT01409,Idursulfase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02384,Imiglucerase,vNo-DILI-concern,0.0,0.0,LT02384,Imiglucerase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03691,Inclisiran sodium,vLess-DILI-concern,1.0,,LT03691,Inclisiran sodium,4,Adverse reactions,vLess-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01350,Infliximab,vMost-DILI-concern,1.0,1.0,LT01350,Infliximab,8,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03693,Inotersen sodium,Ambiguous-DILI-concern,,,LT03693,Inotersen sodium,3,Warnings & precautions,Ambiguous-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01311,"Interferon alfa-2a, recombinant",vMost-DILI-concern,1.0,1.0,LT01311,"Interferon alfa-2a, recombinant",8,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01336,Interferon alfacon-1,vMost-DILI-concern,1.0,1.0,LT01336,Interferon alfacon-1,7,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01332,Interferon beta-1a,vMost-DILI-concern,1.0,1.0,LT01332,Interferon beta-1a,7,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01328,Interferon beta-1b,vMost-DILI-concern,1.0,1.0,LT01328,Interferon beta-1b,7,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01354,Interferon gamma-1b,Ambiguous-DILI-concern,,,LT01354,Interferon gamma-1b,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00568,Ivermectin,vLess-DILI-concern,1.0,,LT00568,Ivermectin,3,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02907,Laronidase,Ambiguous-DILI-concern,,,LT02907,Laronidase,4,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03705,Lumasiran sodium,vNo-DILI-concern,0.0,0.0,LT03705,Lumasiran sodium,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01227,Mecasermin recombinant,Ambiguous-DILI-concern,,,LT01227,Mecasermin recombinant,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01326,Muromonab-cd3,Ambiguous-DILI-concern,,,LT01326,Muromonab-cd3,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01393,Natalizumab,vMost-DILI-concern,1.0,1.0,LT01393,Natalizumab,5,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03720,Nusinersen sodium,vNo-DILI-concern,0.0,0.0,LT03720,Nusinersen sodium,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01421,Ofatumumab,vNo-DILI-concern,0.0,0.0,LT01421,Ofatumumab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01377,Omalizumab,vNo-DILI-concern,0.0,0.0,LT01377,Omalizumab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01339,Oprelvekin,vNo-DILI-concern,0.0,0.0,LT01339,Oprelvekin,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00702,Pafuraidine,vMost-DILI-concern,1.0,1.0,LT00702,Pafuraidine,8,Discontinued,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01392,Palifermin,vNo-DILI-concern,0.0,0.0,LT01392,Palifermin,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01349,Palivizumab,vNo-DILI-concern,0.0,0.0,LT01349,Palivizumab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00674,Pancrelipase,vNo-DILI-concern,0.0,0.0,LT00674,Pancrelipase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01408,Panitumumab,vNo-DILI-concern,0.0,0.0,LT01408,Panitumumab,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03730,Patiromer sorbitex calcium,vNo-DILI-concern,0.0,0.0,LT03730,Patiromer sorbitex calcium,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03731,Patisiran sodium,vNo-DILI-concern,0.0,0.0,LT03731,Patisiran sodium,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00941,Pegademase bovine,vNo-DILI-concern,0.0,0.0,LT00941,Pegademase bovine,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01322,Pegaspargase,vLess-DILI-concern,1.0,,LT01322,Pegaspargase,3,Adverse reactions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03732,Pegcetacoplan,vNo-DILI-concern,0.0,0.0,LT03732,Pegcetacoplan,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01380,Pegfilgrastim,vNo-DILI-concern,0.0,0.0,LT01380,Pegfilgrastim,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01376,Peginterferon alfa-2a,Ambiguous-DILI-concern,,,LT01376,Peginterferon alfa-2a,7,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01367,Peginterferon alfa-2b,vMost-DILI-concern,1.0,1.0,LT01367,Peginterferon alfa-2b,4,Warnings & precautions,vMost-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01069,Pegvisomant,Ambiguous-DILI-concern,,,LT01069,Pegvisomant,3,Warnings & precautions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00956,Pentosan polysulfate sodium,Ambiguous-DILI-concern,,,LT00956,Pentosan polysulfate sodium,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00805,Phentermine resin complex,vLess-DILI-concern,1.0,,LT00805,Phentermine resin complex,0,No match,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00995,Polyethylene glycol 3350,vNo-DILI-concern,0.0,0.0,LT00995,Polyethylene glycol 3350,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01291,Polymyxin b sulfate,vNo-DILI-concern,0.0,0.0,LT01291,Polymyxin b sulfate,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01688,Polythiazide,Ambiguous-DILI-concern,,,LT01688,Polythiazide,2,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00972,Porfimer sodium,vNo-DILI-concern,0.0,0.0,LT00972,Porfimer sodium,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00728,Protamine sulfate,vNo-DILI-concern,0.0,0.0,LT00728,Protamine sulfate,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03913,Radium ra-223 dichloride,vNo-DILI-concern,0.0,0.0,LT03913,Radium ra-223 dichloride,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01363,Rasburicase,vNo-DILI-concern,0.0,0.0,LT01363,Rasburicase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01351,Reteplase,vNo-DILI-concern,0.0,0.0,LT01351,Reteplase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01415,Rilonacept,vNo-DILI-concern,0.0,0.0,LT01415,Rilonacept,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01417,Romiplostim,vNo-DILI-concern,0.0,0.0,LT01417,Romiplostim,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00463,Sacrosidase,Ambiguous-DILI-concern,,,LT00463,Sacrosidase,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01321,Sargramostim,vNo-DILI-concern,0.0,0.0,LT01321,Sargramostim,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00355,Secretin synthetic human,vNo-DILI-concern,0.0,0.0,LT00355,Secretin synthetic human,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01039,Sevelamer hydrochloride,vNo-DILI-concern,0.0,0.0,LT01039,Sevelamer hydrochloride,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02171,Simethicone-cellulose,vNo-DILI-concern,0.0,0.0,LT02171,Simethicone-cellulose,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00801,Sodium polystyrene sulfonate,vNo-DILI-concern,0.0,0.0,LT00801,Sodium polystyrene sulfonate,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00888,Somatropin,vNo-DILI-concern,0.0,0.0,LT00888,Somatropin,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00358,Sucralfate,vNo-DILI-concern,0.0,0.0,LT00358,Sucralfate,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT02329,Technetium tc-99m exametazime kit,vNo-DILI-concern,0.0,0.0,LT02329,Technetium tc-99m exametazime kit,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01360,Tenecteplase,vNo-DILI-concern,0.0,0.0,LT01360,Tenecteplase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00036,Tetracycline phosphate complex,vLess-DILI-concern,1.0,,LT00036,Tetracycline phosphate complex,2,Warnings & precautions,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00751,Thyrotropin alfa,vNo-DILI-concern,0.0,0.0,LT00751,Thyrotropin alfa,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT00973,Tinzaparin sodium,Ambiguous-DILI-concern,,,LT00973,Tinzaparin sodium,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01352,Trastuzumab,vLess-DILI-concern,1.0,,LT01352,Trastuzumab,0,No match,vLess-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01229,Urokinase,vNo-DILI-concern,0.0,0.0,LT01229,Urokinase,0,No match,vNo-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01416,Ustekinumab,vLess-DILI-concern,1.0,,LT01416,Ustekinumab,0,No match,vLess-DILI-concern,Revised,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT01075,Verteporfin,Ambiguous-DILI-concern,,,LT01075,Verteporfin,3,Adverse reactions,Ambiguous-DILI-concern,Unchanged,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,
+LT03789,Viltolarsen,vNo-DILI-concern,0.0,0.0,LT03789,Viltolarsen,0,No match,vNo-DILI-concern,New,,,,,,,,,,,,,404,"{
+  ""Fault"": {
+    ""Code"": ""PUGREST.NotFound"",
+    ""Message"": ""No CID found"",
+    ""Details"": [
+      ""No CID found that matches the given name""
+    ]
+  }
+}
+",,,

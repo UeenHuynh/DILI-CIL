@@ -1,0 +1,9 @@
+metric,value
+n_rows_after_merge,1223
+n_rows_with_practical_label,891
+n_raw_fingerprint_features,16092
+n_constant_features,7841
+n_removed_by_variance_threshold_0.001,7841
+n_kept_after_variance_threshold_0.001,8251
+positive_practical,536
+negative_practical,355

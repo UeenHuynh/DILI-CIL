@@ -1,0 +1,6 @@
+Running PaDEL fingerprints...
+Input: data/dilirank2_padel_input.smi
+Output: features/dilirank2_padel_fingerprints_16092.csv
+Config: scripts/config/all_fingerprints.xml
+Done.
+Saved: features/dilirank2_padel_fingerprints_16092.csv
