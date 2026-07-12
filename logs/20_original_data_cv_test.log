@@ -1,0 +1,3 @@
+Total original DeepGPT-DILI data (train+test): (1527, 16092) pos: 904 neg: 623
+Fixed original split (train=1241/test=286): AUC = 0.8975
+SAME original fp+labels, but 5-fold random CV: AUC = 0.7925 +- 0.0096

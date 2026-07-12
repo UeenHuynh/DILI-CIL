@@ -1,0 +1,11 @@
+Total merged: 2080
+Compounds originally from DeepGPT-DILI (alone or overlapping): 1514
+  label dist: {1: 904, 0: 610}
+Compounds originally from Wang (alone or overlapping): 1869
+  label dist: {1: 1034, 0: 835}
+
+=== Isolated to DeepGPT-DILI-source compounds only (our own PaDEL pipeline) ===
+DeepGPT-DILI-source-only: n=1514 AUC = 0.7954 +- 0.0287
+
+=== Isolated to Wang-source compounds only (our own PaDEL pipeline) ===
+Wang-source-only: n=1869 AUC = 0.7444 +- 0.0256

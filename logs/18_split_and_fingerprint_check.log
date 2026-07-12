@@ -1,0 +1,6 @@
+Sample compound canon SMILES: S=C=Nc1cccc2ccccc12
+our_row found: 1 orig_row found: 1
+Num orig fp cols: 16092  Num our fp cols: 16092
+Orig col names sample: ['FP1', 'FP2', 'FP3', 'FP4', 'FP5']
+Our col names sample: ['FP1', 'FP2', 'FP3', 'FP4', 'FP5']
+Bits differing: 0 / 16092 (0.00%)

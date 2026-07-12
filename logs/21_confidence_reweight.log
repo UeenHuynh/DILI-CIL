@@ -1,0 +1,22 @@
+<stdin>:27: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+Weight distribution:
+weight
+1.0    1444
+2.0     390
+3.0     246
+Name: count, dtype: int64
+=== Baseline (no reweighting) ===
+  fold done, auc=0.7754
+  fold done, auc=0.7619
+  fold done, auc=0.7612
+  fold done, auc=0.7632
+  fold done, auc=0.7737
+Baseline AUC = 0.7671 +- 0.0061
+
+=== Confidence-weighted ===
+  fold done, auc=0.7778
+  fold done, auc=0.7583
+  fold done, auc=0.7623
+  fold done, auc=0.7719
+  fold done, auc=0.7699
+Weighted AUC = 0.7680 +- 0.0069

@@ -1,0 +1,14 @@
+Total merged: 2080
+FDA-verified (DILIRank2 or DILIst): 636
+
+=== Full merged dataset (2080) ===
+Full-2080: n=2080, pos=1243, neg=837
+Full-2080: AUC = 0.7671 +- 0.0061
+
+=== FDA-verified subset only ===
+FDA-verified-subset: n=636, pos=444, neg=192
+FDA-verified-subset: AUC = 0.6326 +- 0.0193
+
+=== Unverified subset only (for comparison) ===
+Unverified-subset: n=1444, pos=799, neg=645
+Unverified-subset: AUC = 0.7592 +- 0.0123

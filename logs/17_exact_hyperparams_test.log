@@ -1,0 +1,10 @@
+=== Using EXACT DeepGPT-DILI hyperparameters (lr=0.3, n_est=1000, subsample=1, colsample=1) ===
+
+--- DeepGPT-DILI-source-only ---
+DeepGPT-DILI-source-only (exact hp): n=1514 AUC = 0.7868 +- 0.0265
+
+--- Wang-source-only ---
+Wang-source-only (exact hp): n=1869 AUC = 0.7376 +- 0.0256
+
+--- Full merged (2080) ---
+Full-merged (exact hp): n=2080 AUC = 0.7707 +- 0.0109

@@ -1,0 +1,21 @@
+Computing frozen ModernBERT text embeddings...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]Loading weights: 100%|██████████| 134/134 [00:00<00:00, 17979.42it/s]
+[transformers] [1mModernBertModel LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     |  | 
+------------------+------------+--+-
+decoder.bias      | UNEXPECTED |  | 
+head.norm.weight  | UNEXPECTED |  | 
+head.dense.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Text embeddings shape: (2080, 768) (276.2s)
+Building molecular graphs...
+Fold 1: AUC=0.6864 (24.9s)
+Fold 2: AUC=0.7236 (37.2s)
+Fold 3: AUC=0.6667 (38.6s)
+Fold 4: AUC=0.7251 (14.6s)
+Fold 5: AUC=0.6880 (35.9s)
+
+=== GIN+Text MI-fusion 5-fold CV: AUC = 0.6980 +- 0.0228 ===

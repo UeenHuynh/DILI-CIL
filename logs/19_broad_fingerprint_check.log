@@ -1,0 +1,24 @@
+<stdin>:53: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+Compounds matched for comparison: 1514
+Compounds with ANY differing bit: 398 / 1514
+Total differing bits across all: 165829 / 24363288
+Max diff pct for any single compound: 7.40%
+
+Label mismatches between our merged label and original DeepGPT-DILI label: 16 / 1514
+                                                       canon  label  label_orig_from_source                            sources
+                                  CC(=O)Nc1nnc(S(N)(=O)=O)s1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                  CC(=O)Oc1ccccc1C(=O)Nc1ncc([N+](=O)[O-])s1      0                       1 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                    CC(C=CC1=C(C)CCCC1(C)C)=CC=CC(C)=CC(=O)O      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+           CCCCNc1ccc(C(=O)OCCOCCOCCOCCOCCOCCOCCOCCOCCOC)cc1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+         CN(CCOc1ccc(NS(C)(=O)=O)cc1)CCc1ccc(NS(C)(=O)=O)cc1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                                 Cc1cc(C)cc(OCC2CNC(=O)O2)c1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                                   Cc1ncc([N+](=O)[O-])n1CCO      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                            Nc1nc(Cl)nc2c1ncn2C1CC(O)C(CO)O1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+O=C(O)c1cc(=O)c2c(OCC(O)COc3cccc4oc(C(=O)O)cc(=O)c34)cccc2o1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+             O=C1CCc2ccc(OCCCCN3CCN(c4cccc(Cl)c4Cl)CC3)cc2N1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                O=C1CN=C(c2ccccc2Cl)c2cc([N+](=O)[O-])ccc2N1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                O=C1NC(c2ccccc2)(c2ccccc2)C(=O)N1COP(=O)(O)O      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                                    O=NN(CCCl)C(=O)NC1CCCCC1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+     O=[N+]([O-])O[C@H]1CO[C@H]2[C@@H]1OC[C@H]2O[N+](=O)[O-]      0                       1 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                                      S=P(N1CC1)(N1CC1)N1CC1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888
+                         c1cnc2cc3c(cc2n1)[C@@H]1CNC[C@H]3C1      1                       0 DeepGPT-DILI_1527|Wang_DMFPGA_1888

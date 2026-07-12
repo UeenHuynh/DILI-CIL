@@ -1,0 +1,5 @@
+=== Baseline (no reweighting) ===
+Baseline: AUC = 0.7671 +- 0.0061
+Weighted 5x/3x/1x: AUC = 0.7678 +- 0.0075
+Weighted 10x/5x/1x: AUC = 0.7678 +- 0.0089
+Weighted exclude-unverified (weight=0): AUC = 0.6567 +- 0.0150

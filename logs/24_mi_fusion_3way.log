@@ -1,0 +1,23 @@
+Computing frozen ModernBERT text embeddings...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]Loading weights: 100%|██████████| 134/134 [00:00<00:00, 13427.22it/s]
+[transformers] [1mModernBertModel LOAD REPORT[0m from: answerdotai/ModernBERT-base
+Key               | Status     |  | 
+------------------+------------+--+-
+head.dense.weight | UNEXPECTED |  | 
+head.norm.weight  | UNEXPECTED |  | 
+decoder.bias      | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Text embeddings shape: (2080, 768) (241.8s)
+Computing PCA-200 fingerprint representation...
+FP PCA shape: (2080, 200)
+Building molecular graphs...
+Fold 1: AUC=0.7758 (7.8s)
+Fold 2: AUC=0.7435 (9.2s)
+Fold 3: AUC=0.7345 (8.1s)
+Fold 4: AUC=0.7589 (9.2s)
+Fold 5: AUC=0.7464 (7.8s)
+
+=== FP+GIN+Text 3-way MI-fusion 5-fold CV: AUC = 0.7518 +- 0.0143 ===

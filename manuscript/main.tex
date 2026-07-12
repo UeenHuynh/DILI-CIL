@@ -25,28 +25,37 @@ Draft prepared with assistance from Claude (Anthropic) \\
 \begin{abstract}
 Drug-induced liver injury (DILI) remains a leading cause of clinical attrition and post-market
 drug withdrawal, and computational screening methods that combine molecular structure with
-external biomedical knowledge have shown increasing promise. This work makes two contributions.
+external biomedical knowledge have shown increasing promise. This work makes three contributions.
 First, we construct and rigorously verify a merged DILI benchmark from two independently
 published datasets --- DeepGPT-DILI (1{,}527 compounds) \citep{le2026deepgptdili} and the
 DMFPGA benchmark (1{,}888 compounds) \citep{wang2024dmfpga} --- yielding 2{,}080 unique
 compounds after de-duplication and cross-referencing against two authoritative FDA sources
-(DILIRank 2.0 \citep{chen2016dilirank} and DILIst \citep{thakkar2020dilist}). We show that
-naively merging heterogeneously labeled benchmarks measurably degrades predictive performance
-(XGBoost baseline AUC drops from 0.91--0.94 on the original single-source benchmarks to
-$0.767 \pm 0.007$ under 5-fold cross-validation on the merged set), and that this degradation is
-not limited to the fingerprint modality: we reproduce, on the same merged dataset, all
-non-OpenAI-dependent baselines from \citet{le2026deepgptdili} (GCN, three frozen transformer
-embeddings, an attention-based RNN, and two ensembles), and find that ensembling --- which improves
-AUC on the original single-source benchmark --- does not improve over the fingerprint-only baseline
-here, suggesting that ensemble gains reported on a single clean benchmark should not be assumed to
-transfer to merged, heterogeneously-labeled data. Both findings, we argue, should be reported
-rather than hidden when combining published cheminformatics benchmarks. Second, we
-propose a multimodal architecture for DILI prediction that fuses (i) a Graph Isomorphism
-Network (GIN) molecular encoder, (ii) frozen embeddings from a biomedical large language model,
-and (iii) LLM-extracted structured mechanistic evidence, trained under a replay-based continual
-learning protocol so that the model can be extended to new compound cohorts without
-catastrophic forgetting. \todo{Full experimental results, ablations, and continual-learning
-task-incremental evaluation to be added once the proposed model is trained and evaluated.}
+(DILIRank 2.0 \citep{chen2016dilirank} and DILIst \citep{thakkar2020dilist}). Second, observing
+that XGBoost on this merged set achieves AUC $=0.767\pm0.007$ under 5-fold cross-validation versus
+$0.91$--$0.94$ on the original single-source benchmarks, we conduct a systematic, elimination-based
+root-cause analysis (ruling out hyperparameters, source-merging alone, and fingerprint
+reproducibility in turn) and find that the dominant cause is not heterogeneous label merging, as
+we initially hypothesized, but \emph{evaluation protocol}: using DeepGPT-DILI's own original data
+and labels unchanged, a single fixed train/test split yields AUC $=0.8975$ while 5-fold
+cross-validation on the identical data yields only $0.7925\pm0.0096$ --- accounting for roughly
+0.10 of the 0.12 AUC gap observed on that subset, with heterogeneous-source merging responsible
+for only a modest residual ($\Delta\approx0.025$). We further show this residual gap is not closed
+by any of four structure-derived fusion strategies we tested --- naive multimodal ensembling
+(reproducing all non-OpenAI-dependent baselines from \citet{le2026deepgptdili}: GCN, three frozen
+transformer embeddings, an attention-based RNN), confidence-reweighted training using FDA
+cross-verification status, or 2-way/3-way mutual-information-maximization fusion of fingerprint,
+graph, and text embeddings --- because every representation tried is a deterministic function of
+the same 2D structure already captured by the fingerprint. Third, building on this diagnosis, we
+propose that closing the residual gap requires information genuinely external to 2D structure, and
+outline a multimodal architecture that fuses (i) a Graph Isomorphism Network (GIN) molecular
+encoder, (ii) frozen embeddings from a biomedical large language model, and (iii) LLM-extracted
+structured mechanistic evidence (e.g., literature-derived reactive-metabolite or post-marketing
+signal flags), trained under a replay-based continual learning protocol so the model can be
+extended to new compound cohorts without catastrophic forgetting; evaluating the LLM-evidence
+component is left to future work pending LLM API access. We argue that all three findings ---
+the merge-verification methodology, the evaluation-protocol cautionary result, and the negative
+fusion results --- should be reported rather than hidden when combining and extending published
+cheminformatics benchmarks.
 \end{abstract}
 
 \section{Introduction}
@@ -296,7 +305,12 @@ The three branches are concatenated and passed through a shared fusion MLP and a
 classification head, trained end-to-end (with the LLM branches frozen) --- in contrast to the
 weighted soft-voting ensemble of independently trained submodels used in
 \citet{le2026deepgptdili}, which we consider poorly suited to continual learning because replay
-and regularization-based continual-learning methods act on a single set of shared parameters.
+and regularization-based continual-learning methods act on a single set of shared parameters. In
+this draft we have implemented and evaluated branches (i) and a structure-derived proxy for (ii)
+(a frozen general-purpose transformer rather than a biomedical-domain one, for lack of the latter's
+applicability without further validation), fused via mutual-information maximization rather than
+naive concatenation (Section~\ref{sec:improvements}); branch (iii), the LLM-extracted structured
+evidence component, requires LLM API access we did not have and is left for future work.
 
 \subsection{Replay-Based Continual Learning Protocol}
 \label{sec:cl}
@@ -434,24 +448,198 @@ from differently curated sources, weaker auxiliary modalities (graph, sequence) 
 contribute noise rather than complementary signal to the ensemble, whereas on a single
 coherently-labeled benchmark they contribute a small but genuine complementary signal.
 
-\todo{Results for the proposed GIN + frozen biomedical LLM embeddings + LLM-extracted evidence
-architecture (Section~\ref{sec:architecture}), and for the replay-based continual learning
-protocol (Section~\ref{sec:cl}), to be added once implemented and trained.}
+\subsection{Root-Cause Analysis of the Original-vs-Merged Performance Gap}
+\label{sec:rootcause}
+Given the $\sim$0.15--0.17 AUC gap between our merged-dataset results ($\approx0.77$) and the
+originally published single-source numbers (0.9142, 0.935), we conducted a systematic,
+elimination-based investigation of candidate causes, testing each independently rather than
+assuming the heterogeneous-labeling hypothesis by default.
+
+\textbf{Hyperparameters.} We extracted the exact training hyperparameters used to produce
+DeepGPT-DILI's published XGB-Base result directly from the saved model's booster configuration
+(\texttt{n\_estimators}=1000, \texttt{learning\_rate}=0.3, \texttt{subsample}=1.0,
+\texttt{colsample\_bytree}=1.0 --- essentially XGBoost's library defaults with more boosting
+rounds). Retraining with these exact hyperparameters on our isolated single-source subsets did
+not improve on our own hyperparameters (DeepGPT-DILI-source-only: $0.7868$ vs.\ $0.7954$;
+full merged: $0.7707$ vs.\ $0.7671$) --- hyperparameter choice is not the explanation.
+
+\textbf{Isolating each original source.} We partitioned the merged dataset back into
+compounds originating from each source individually (DeepGPT-DILI-only, $n=1514$; DMFPGA-only,
+$n=1869$) and re-ran our own PaDEL-extraction-and-XGBoost pipeline on each in isolation, removing
+any possible cross-dataset label heterogeneity. This still fell far short of the original
+published numbers (DeepGPT-DILI-source-only: $0.7954\pm0.0287$ vs.\ published $0.9142$;
+DMFPGA-source-only: $0.7444\pm0.0256$ vs.\ published $0.935$), ruling out cross-dataset merging
+as the primary explanation.
+
+\textbf{Fingerprint value discrepancies.} Directly comparing our re-extracted PaDEL fingerprints
+against DeepGPT-DILI's original saved fingerprint parquet files (matched by canonical SMILES) for
+all 1{,}514 overlapping compounds, we found 398/1{,}514 (26.3\%) compounds have at least one
+differing bit (up to 7.4\% of bits differing for a single compound), despite using an identical
+PaDEL invocation (same 12-fingerprint configuration, \texttt{-removesalt},
+\texttt{-standardizenitro}, \texttt{-standardizetautomers}). We attribute this to
+non-idempotence in PaDEL/CDK's internal standardization when applied to RDKit-canonicalized
+SMILES versus the original raw SMILES strings, and consider it a contributing --- but, as shown
+next, not dominant --- source of the gap.
+
+\textbf{The decisive test: evaluation methodology.} Using DeepGPT-DILI's \emph{exact original}
+fingerprints and \emph{exact original} labels (i.e., with none of our reprocessing, merging, or
+label corrections applied), we compared their original fixed train/test split (1{,}241 train /
+286 test, as used to report AUC $=0.9142$) against 5-fold stratified cross-validation on the
+identical data:
+
+\begin{table}[h]
+\centering
+\caption{Effect of evaluation protocol alone, holding data and features fixed (DeepGPT-DILI's
+original 1{,}527-compound fingerprint data, original labels, exact recovered hyperparameters).}
+\label{tab:rootcause}
+\begin{tabular}{lc}
+\toprule
+Evaluation protocol & AUC \\
+\midrule
+Original fixed split (train=1{,}241 / test=286) & $0.8975$ \\
+5-fold stratified CV (same data, same hyperparameters) & $0.7925 \pm 0.0096$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This single change --- replacing a single fixed train/test split with 5-fold cross-validation,
+with \emph{everything else held constant} --- accounts for the great majority of the apparent
+performance gap. With 1{,}527 compounds and 16{,}092 features, a single random split has
+substantial split-to-split variance, and the particular 286-compound test set used to report the
+published AUC evidently happened to be more favorable than the cross-validated average. Comparing
+Table~\ref{tab:rootcause} to our merged-dataset 5-fold CV result ($0.7671\pm0.0069$,
+Table~\ref{tab:baseline}) shows the remaining gap attributable to heterogeneous-source merging is
+modest ($0.7925 \to 0.7671$, $\Delta\approx0.025$) relative to the evaluation-protocol effect
+($0.8975 \to 0.7925$, $\Delta\approx0.10$). We did not have access to the original DMFPGA paper's
+training code to repeat this test on their reported $0.935$, but note as a related cautionary
+finding that a third-party open-source reimplementation of DMFPGA
+(\url{https://github.com/UeenHuynh/DrugPredict}) reports AUC $=0.977$ using an evaluation loop
+that re-scores the model on the exact same \texttt{DataLoader} object used for training (i.e.,
+in-sample fit, not held-out generalization) --- a stronger and more clear-cut version of the same
+underlying issue, which we do not consider a valid generalization estimate and did not attempt to
+reproduce.
+
+We conclude that single train/test split evaluation, common in the DILI-prediction literature at
+this dataset scale, can materially overstate a model's true generalization performance, and that
+this effect --- not fusion architecture, not hyperparameters, and only secondarily heterogeneous
+label merging --- is the primary driver of the AUC gap we initially observed.
+
+\subsection{Attempted Performance Improvements: Confidence-Reweighting and Multimodal MI-Fusion}
+\label{sec:improvements}
+Motivated by the residual $\Delta\approx0.025$ attributable to label heterogeneity
+(Section~\ref{sec:rootcause}) and by literature suggesting both noisy-label-aware learning
+\citep{molar2026} and mutual-information-based multimodal fusion \citep{llmknowledge2025} can
+improve on noise-agnostic baselines, we implemented and evaluated two concrete interventions.
+
+\textbf{Confidence-reweighted training.} Using FDA cross-verification status
+(Section~\ref{sec:dataset}) as a per-compound confidence signal, we assigned sample weights
+(3$\times$ for compounds verified against both DILIRank2 and DILIst, 2$\times$ for compounds
+verified against either source or FDA-corrected, 1$\times$ otherwise) and retrained XGBoost with
+\texttt{sample\_weight} under 5-fold CV. We additionally tested more aggressive weighting
+(5$\times$/3$\times$/1$\times$ and 10$\times$/5$\times$/1$\times$) and an extreme variant training
+only on the 636 FDA-verified compounds.
+
+\begin{table}[h]
+\centering
+\caption{Confidence-reweighting results (XGBoost, 5-fold CV, raw 16{,}092-bit fingerprint).}
+\label{tab:reweight}
+\begin{tabular}{lc}
+\toprule
+Scheme & AUC \\
+\midrule
+Baseline (no reweighting) & $0.7671 \pm 0.0061$ \\
+Weighted 3$\times$/2$\times$/1$\times$ (both/either/neither verified) & $0.7680 \pm 0.0069$ \\
+Weighted 5$\times$/3$\times$/1$\times$ & $0.7678 \pm 0.0075$ \\
+Weighted 10$\times$/5$\times$/1$\times$ & $0.7678 \pm 0.0089$ \\
+Train only on FDA-verified subset ($n=636$) & $0.6567 \pm 0.0150$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Reweighting produced no meaningful improvement at any strength tested (the identical AUC at
+5$\times$ and 10$\times$ weighting indicates the model had already saturated with respect to this
+signal), and training exclusively on the smaller, more class-imbalanced verified subset performed
+substantially worse --- confirming the sample-size/class-balance confound identified when we first
+compared verified-only against unverified-only subsets, and indicating that simple instance
+reweighting is not an effective remedy for this dataset's label heterogeneity.
+
+\textbf{MI-maximization multimodal fusion.} Following the fusion methodology of
+\citet{llmknowledge2025}, we implemented a Donsker-Varadhan MINE-style mutual-information
+estimator to fuse (i) a GIN graph embedding, (ii) a frozen ModernBERT text embedding of the
+canonical SMILES, and (iii) a 200-component PCA projection of the PaDEL fingerprint (the best
+single-modality dimensionality per Table~\ref{tab:pca}), training all encoders and a joint
+classifier end-to-end with an auxiliary loss that maximizes pairwise mutual information between
+each pair of modality embeddings (rather than the naive concatenation/ensembling used for
+FP-G-Ens/FP-G-AttRNN in Table~\ref{tab:full_baselines}).
+
+\begin{table}[h]
+\centering
+\caption{MI-maximization fusion results (5-fold CV).}
+\label{tab:mifusion}
+\begin{tabular}{lc}
+\toprule
+Fusion & AUC \\
+\midrule
+GIN alone & $0.687$--$0.691$ \\
+ModernBERT alone & $0.6873 \pm 0.0270$ \\
+GIN + Text (2-way MI-fusion) & $0.6980 \pm 0.0228$ \\
+Fingerprint(PCA-200) + GIN + Text (3-way MI-fusion) & $0.7518 \pm 0.0143$ \\
+\midrule
+XGBoost on raw fingerprint alone (for reference) & $0.7671 \pm 0.0069$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 2-way fusion modestly outperforms either individual weak modality (GIN $0.691$, ModernBERT
+$0.687$ $\to$ fused $0.698$), consistent with MI-maximization successfully extracting some
+complementary signal between graph and text views, as reported by \citet{llmknowledge2025} on
+unrelated benchmarks. Adding the fingerprint modality substantially improves the 3-way fusion
+($0.698 \to 0.752$), confirming fingerprint remains the dominant signal. However, even the full
+3-way MI-fusion does not surpass the simple raw-fingerprint XGBoost baseline ($0.752$ vs.\
+$0.767$). Combined with the negative ensembling result in Table~\ref{tab:full_baselines}, this is
+consistent evidence, across four distinct fusion strategies (naive ensembling, confidence
+reweighting, 2-way and 3-way MI-fusion), that no fusion or reweighting scheme we tested recovers
+signal beyond what the raw fingerprint representation alone already captures on this dataset. We
+interpret this as suggesting that graph and SMILES-derived text embeddings are largely redundant
+with, rather than complementary to, PaDEL fingerprints (all being deterministic functions of the
+same 2D structure), and that a genuinely complementary signal would need to come from information
+\emph{not} implicit in 2D structure --- e.g., literature-derived clinical/mechanistic evidence
+extracted by an LLM with access to text beyond the SMILES string itself (Section~\ref{sec:evidence})
+--- which we were unable to test in this draft due to the absence of an LLM API key
+(Section~\ref{sec:results}).
 
 \section{Discussion}
 
-The baseline results in Section~\ref{sec:results} indicate that combining two independently
-curated, published DILI benchmarks is not a ``free'' way to obtain a larger training set: model
-performance measured by cross-validated AUC drops substantially relative to either source
-benchmark evaluated alone, even after de-duplication and partial FDA-based label verification.
-We attribute this primarily to heterogeneous label-generation methodology between the two source
-datasets rather than to any single identifiable batch of mislabeled compounds: only 30.6\% of the
-merged compounds could be independently cross-checked against an authoritative FDA source, and
-even among the checkable compounds we found a non-trivial rate of correctable disagreement
-(17/238, 7.1\%, against DILIRank2). We consider this an informative negative/cautionary result
-for the field: DILI benchmark-merging studies should report cross-validated performance on the
-merged set relative to each source set, and should document their label-conflict resolution
-methodology with the same rigor as their headline predictive-performance claims.
+Our initial hypothesis, on observing that XGBoost on the merged dataset achieves AUC
+$\approx0.77$ versus $0.91$--$0.94$ on the original single-source benchmarks, was that
+heterogeneous label-generation methodology between the two merged sources was the dominant
+cause. The elimination-based analysis in Section~\ref{sec:rootcause} shows this hypothesis was
+only partly correct, and that we would have reached the wrong conclusion had we stopped at the
+first plausible explanation. Systematically testing hyperparameters, source isolation, fingerprint
+reproducibility, and evaluation protocol in turn revealed that \emph{evaluation protocol} ---
+single fixed train/test split versus 5-fold cross-validation, with data and features held
+identical --- accounts for the great majority of the gap ($\Delta\approx0.10$ of the $\approx0.12$
+observed on the isolated DeepGPT-DILI subset), with heterogeneous-source merging responsible for
+only a modest residual ($\Delta\approx0.025$). We report this methodological finding as an
+independent contribution: at the sample sizes ($\sim$1{,}500--2{,}000 compounds) and feature
+dimensionalities ($16{,}092$ bits) typical of published DILI benchmarks, a single train/test split
+carries enough variance that headline AUC figures should be treated cautiously unless
+cross-validated, and we recommend that future DILI benchmark papers report both a fixed-split
+number (for comparability with prior work) and a cross-validated number (for a statistically
+grounded estimate of true generalization) side by side, exactly as we do in
+Table~\ref{tab:rootcause}.
+
+The residual, more modest heterogeneous-labeling effect is still real and worth documenting
+carefully: only 30.6\% of the merged compounds could be independently cross-checked against an
+authoritative FDA source, and even among the checkable compounds we found a non-trivial rate of
+correctable disagreement (17/238, 7.1\%, against DILIRank2). We consider this a genuine, if
+smaller-than-initially-assumed, informative result for the field: DILI benchmark-merging studies
+should report cross-validated performance on the merged set relative to each source set under
+matched evaluation protocol, and should document their label-conflict resolution methodology with
+the same rigor as their headline predictive-performance claims --- our own initial overattribution
+of the full gap to label heterogeneity, before running the controlled evaluation-protocol test,
+is itself a cautionary example of how easy it is to reach for the most narratively convenient
+explanation without first ruling out simpler ones.
 
 A second, related observation from Section~\ref{sec:results} is that the ensembling strategy that
 improves performance on a single coherently-labeled benchmark \citep{le2026deepgptdili} does not
@@ -468,14 +656,38 @@ multimodal ensembling strategies validated on a single clean benchmark will tran
 should re-validate ensemble weighting on the merged data rather than reusing published weights or
 architectures wholesale.
 
-\todo{Discuss results of the proposed GIN+LLM+evidence architecture once available: (i) whether
-domain-specific biomedical LLM embeddings outperform the general-purpose embeddings used in
-\citet{le2026deepgptdili}; (ii) whether structured evidence extraction adds predictive value
-beyond the dense embedding alone, and whether it improves interpretability in practice; (iii)
-whether GIN outperforms the GCN/GAT baselines on this specific merged, heterogeneously-labeled
-dataset; (iv) task-incremental forgetting and backward-transfer results for the replay-based
-continual learning protocol, including whether LLM-generated replay-selection metadata improves
-over standard herding-based exemplar selection.}
+A third observation, from Section~\ref{sec:improvements}, reinforces the second: neither
+confidence-reweighting (at any strength) nor MI-maximization fusion (2-way or 3-way) recovers
+performance beyond the raw-fingerprint baseline, despite MI-fusion being explicitly designed to
+extract complementary rather than redundant signal across modalities \citep{llmknowledge2025} and
+succeeding at doing so \emph{between the two weak modalities} (GIN and text, $0.691/0.687 \to
+0.698$). Taken together with the root-cause analysis, we read this as evidence that the residual
+$\Delta\approx0.025$ gap attributable to label heterogeneity is not easily recoverable by better
+modeling of the \emph{molecular structure} alone (via graphs, sequences, or structure-derived text
+embeddings), because every representation we tried is ultimately a deterministic function of the
+same 2D structure already encoded in the PaDEL fingerprint. If a compound's true DILI status
+depends on information not recoverable from 2D structure alone (idiosyncratic immune-mediated
+mechanisms, dose and metabolite-dependent effects, or post-marketing surveillance evidence not
+reflected in the structure), no amount of structure-derived multimodal fusion can close that gap;
+progress would instead require literature- or evidence-grounded features that are genuinely
+external to the molecular graph, such as the LLM-extracted structured mechanistic evidence
+proposed in Section~\ref{sec:evidence}, which we could not evaluate in this draft for lack of an
+LLM API key. This is, we think, a more precise and falsifiable version of our original
+architectural motivation than we started with: the value of adding an LLM branch is not merely
+``another embedding to ensemble,'' which we now have direct negative evidence against, but
+specifically the ability to inject information that is not already implicit in 2D molecular
+structure.
+
+\todo{Once LLM API access is available: (i) implement genuine LLM-extracted structured evidence
+(mechanism-of-action, reactive-metabolite flags, post-marketing signal presence) as a feature
+source external to 2D structure, and test whether it --- unlike the structure-derived modalities
+tried here --- closes any of the residual $\Delta\approx0.025$ heterogeneous-labeling gap; (ii)
+evaluate whether domain-specific biomedical LLM embeddings (BioBERT/PubMedBERT) behave differently
+from the general-purpose transformer embeddings tested here (Table~\ref{tab:full_baselines}), which
+were also structure-derived and accordingly also did not close the gap; (iii) implement and
+evaluate the replay-based continual learning protocol (Section~\ref{sec:cl}), including
+task-incremental forgetting/backward-transfer metrics and whether LLM-generated replay-selection
+metadata improves over standard herding-based exemplar selection.}
 
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
