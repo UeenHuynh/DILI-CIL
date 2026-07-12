@@ -1,0 +1,2 @@
+model,n_compounds,folds,auc_mean,auc_std,oof_auc
+DMFPGA-style Morgan1024+MACCS166,2080,5,0.7276302440300124,0.016874005366433083,0.7079655629470074
