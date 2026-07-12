@@ -1,0 +1,14 @@
+Building molecular graphs...
+Fold 1 done in 191.5s | XGB_AUC=0.7754 GCN_AUC=0.7072 AttRNN_AUC=0.7152
+Fold 2 done in 245.9s | XGB_AUC=0.7619 GCN_AUC=0.7122 AttRNN_AUC=0.7119
+Fold 3 done in 155.1s | XGB_AUC=0.7612 GCN_AUC=0.6934 AttRNN_AUC=0.6848
+Fold 4 done in 142.3s | XGB_AUC=0.7632 GCN_AUC=0.7056 AttRNN_AUC=0.6988
+Fold 5 done in 138.6s | XGB_AUC=0.7737 GCN_AUC=0.6748 AttRNN_AUC=0.6869
+
+=== Individual OOF AUCs (full dataset) ===
+XGB (fingerprint): 0.7664517474680193
+GCN (graph): 0.6871656905913258
+AttRNN (SMILES seq): 0.684383082898641
+
+FP-G-Ens (weights=[0.5528123 0.4471877]): AUC = 0.7629
+FP-G-AttRNN (weights=[0.5063753  0.34926583 0.14435887]): AUC = 0.7664

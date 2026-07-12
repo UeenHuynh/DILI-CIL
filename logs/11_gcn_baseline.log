@@ -1,0 +1,9 @@
+Building molecular graphs for 2080 compounds...
+Valid graphs: 2080 / 2080
+Fold 1: best AUC=0.7072 (epochs=35, 28.6s)
+Fold 2: best AUC=0.7057 (epochs=27, 16.7s)
+Fold 3: best AUC=0.6801 (epochs=49, 33.8s)
+Fold 4: best AUC=0.7063 (epochs=26, 12.7s)
+Fold 5: best AUC=0.6579 (epochs=50, 32.2s)
+
+=== GCN 5-fold CV: AUC = 0.6914 +- 0.0196 ===

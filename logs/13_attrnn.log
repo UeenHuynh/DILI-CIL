@@ -1,0 +1,8 @@
+Vocab size: 45
+Fold 1: best AUC=0.7377 (epochs=19, 234.1s)
+Fold 2: best AUC=0.6853 (epochs=22, 270.8s)
+Fold 3: best AUC=0.7022 (epochs=24, 301.7s)
+Fold 4: best AUC=0.7014 (epochs=17, 225.0s)
+Fold 5: best AUC=0.7359 (epochs=40, 525.6s)
+
+=== AttRNN 5-fold CV: AUC = 0.7125 +- 0.0207 ===

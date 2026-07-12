@@ -1,0 +1,16 @@
+Raw X shape: (2080, 16092)
+n_components=10: explained_var=0.913 AUC=0.7225+-0.0163 (4.1s)
+n_components=50: explained_var=0.960 AUC=0.7543+-0.0146 (10.6s)
+n_components=100: explained_var=0.973 AUC=0.7616+-0.0167 (20.5s)
+n_components=200: explained_var=0.983 AUC=0.7621+-0.0059 (43.9s)
+n_components=500: explained_var=0.993 AUC=0.7560+-0.0081 (96.3s)
+
+=== PCA ablation summary ===
+ n_components  explained_variance  auc_mean  auc_std
+           10            0.913455  0.722517 0.016261
+           50            0.959889  0.754324 0.014560
+          100            0.972790  0.761617 0.016747
+          200            0.982937  0.762082 0.005938
+          500            0.993363  0.755978 0.008081
+
+Best: n_components=200 AUC=0.7621

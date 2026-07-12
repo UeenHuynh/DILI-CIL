@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+
+\title{Multimodal Graph-Language Continual Learning for Drug-Induced Liver Injury Prediction: A Merged-Benchmark Study}
+
+\author{
+Draft prepared with assistance from Claude (Anthropic) \\
+\textit{Working draft --- Introduction, Related Work, and Methods are complete;} \\
+\textit{Results/Discussion await execution of the proposed model (see TODO markers).}
+}
+
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Drug-induced liver injury (DILI) remains a leading cause of clinical attrition and post-market
+drug withdrawal, and computational screening methods that combine molecular structure with
+external biomedical knowledge have shown increasing promise. This work makes two contributions.
+First, we construct and rigorously verify a merged DILI benchmark from two independently
+published datasets --- DeepGPT-DILI (1{,}527 compounds) \citep{le2026deepgptdili} and the
+DMFPGA benchmark (1{,}888 compounds) \citep{wang2024dmfpga} --- yielding 2{,}080 unique
+compounds after de-duplication and cross-referencing against two authoritative FDA sources
+(DILIRank 2.0 \citep{chen2016dilirank} and DILIst \citep{thakkar2020dilist}). We show that
+naively merging heterogeneously labeled benchmarks measurably degrades predictive performance
+(XGBoost baseline AUC drops from 0.91--0.94 on the original single-source benchmarks to
+$0.767 \pm 0.007$ under 5-fold cross-validation on the merged set), and that this degradation is
+not limited to the fingerprint modality: we reproduce, on the same merged dataset, all
+non-OpenAI-dependent baselines from \citet{le2026deepgptdili} (GCN, three frozen transformer
+embeddings, an attention-based RNN, and two ensembles), and find that ensembling --- which improves
+AUC on the original single-source benchmark --- does not improve over the fingerprint-only baseline
+here, suggesting that ensemble gains reported on a single clean benchmark should not be assumed to
+transfer to merged, heterogeneously-labeled data. Both findings, we argue, should be reported
+rather than hidden when combining published cheminformatics benchmarks. Second, we
+propose a multimodal architecture for DILI prediction that fuses (i) a Graph Isomorphism
+Network (GIN) molecular encoder, (ii) frozen embeddings from a biomedical large language model,
+and (iii) LLM-extracted structured mechanistic evidence, trained under a replay-based continual
+learning protocol so that the model can be extended to new compound cohorts without
+catastrophic forgetting. \todo{Full experimental results, ablations, and continual-learning
+task-incremental evaluation to be added once the proposed model is trained and evaluated.}
+\end{abstract}
+
+\section{Introduction}
+
+Drug-induced liver injury (DILI) is one of the most common reasons for the termination of drug
+candidates during development and for the withdrawal of approved drugs from the market
+\citep{le2026deepgptdili}. Because in vitro and in vivo hepatotoxicity screening is expensive
+and only partially predictive of human outcomes, in silico DILI prediction from chemical
+structure has become an active research area spanning classical quantitative
+structure--activity relationship (QSAR) models, ensemble machine learning on molecular
+fingerprints, and, more recently, graph neural networks (GNNs) and large language model (LLM)
+embeddings \citep{wang2024dmfpga,le2026deepgptdili}.
+
+Two practical obstacles limit progress in this area. First, published DILI benchmarks are
+constructed by different groups using different curation pipelines --- FDA drug-labeling-based
+rankings (DILIRank) \citep{chen2016dilirank}, multi-source concordance-based binary datasets
+(DILIst) \citep{thakkar2020dilist}, and ad hoc combinations of these with literature mining
+\citep{wang2024dmfpga} --- so that ``the same task'' is in fact several different tasks with
+different label semantics. Second, individual benchmark papers rarely report what happens when
+their dataset is merged with another: does more data help, or does heterogeneous labeling
+introduce noise that a model cannot easily separate from signal? This paper is a direct empirical
+study of that second question, motivated by our attempt to build a single larger DILI training
+corpus from two recent, independently developed pipelines: DeepGPT-DILI
+\citep{le2026deepgptdili}, which fuses PaDEL fingerprints, a graph convolutional network, and
+frozen OpenAI text embeddings in a weighted ensemble; and DMFPGA \citep{wang2024dmfpga}, which
+fuses molecular fingerprints (processed with a PLSR-inspired projection) with a graph attention
+network.
+
+Beyond the merged-benchmark analysis, we propose an extension of this line of work along three
+axes that, to our knowledge, have not been jointly explored for DILI: (1) replacing the standard
+GCN/GAT graph encoder with a Graph Isomorphism Network (GIN), which has stronger theoretical
+expressiveness for distinguishing non-isomorphic molecular graphs; (2) replacing generic LLM
+embeddings with \emph{frozen, domain-specific biomedical} LLM embeddings, on the hypothesis that
+biomedical pretraining yields representations more aligned with the pharmacological and
+toxicological content that determines DILI risk; and (3) explicitly extracting \emph{structured}
+mechanistic evidence (e.g., known hepatotoxic mechanism-of-action, metabolite reactivity flags)
+from the LLM rather than using only its dense embedding, so that the resulting evidence features
+are interpretable and auditable. Finally, because new compounds and new evidence sources are
+continually added to hepatotoxicity knowledge bases, we frame model deployment as a continual
+learning problem and propose a replay-based strategy --- optionally with LLM-generated metadata
+guiding exemplar selection --- to mitigate catastrophic forgetting as the model is updated with
+new compound cohorts over time.
+
+Our contributions are:
+\begin{enumerate}
+  \item A transparent, evidence-documented pipeline for merging two independently published DILI
+  benchmarks, including automatic detection and FDA-verified resolution of internal label
+  conflicts, and a root-cause diagnosis of a PaDEL fingerprint-extraction failure mode caused by
+  non-standard dative-bond SMILES notation.
+  \item An empirical demonstration that merging heterogeneous DILI benchmarks, even after careful
+  de-duplication and partial FDA verification, reduces cross-validated AUC substantially relative
+  to either source benchmark alone, quantified with 5-fold stratified cross-validation.
+  \item A proposed multimodal architecture (GIN + frozen biomedical LLM embeddings + LLM-extracted
+  structured evidence) trained under a replay-based continual learning protocol.
+  \todo{Report full results for this architecture once trained.}
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Graph Neural Networks for DILI Prediction}
+Graph-based deep learning has become a standard tool for DILI prediction because molecular
+graphs preserve atom-level and bond-level information that fixed-length fingerprints discard.
+GeoDILI \citep{geodili2023} uses a molecular geometric representation with a graph
+neural network to achieve both predictive accuracy and interpretability. HTP-Pred leverages a
+pretrained GIN model (MolCLR), fine-tuned on a curated hepatotoxicity knowledge base
+\citep{htppred2025}, illustrating that self-supervised graph pretraining on large unlabeled
+chemical corpora (tens of millions of compounds) can be transferred effectively to the
+comparatively small, expensive-to-label DILI task. BioGL-GCN incorporates a biological graph
+learning module together with toxicogenomic profiles from 3D liver cell models
+\citep{biogl_gcn2025}. \citet{leeposma2025graphaugment} augment standard molecular graphs with
+additional chemical features (bond lengths, partial charges) derived from molecular optimization
+to improve GNN-based DILI prediction. DeepGPT-DILI \citep{le2026deepgptdili} and DMFPGA
+\citep{wang2024dmfpga} --- the two source benchmarks merged in this work --- use a GCN and a
+graph attention mechanism, respectively, each fused with molecular fingerprint features.
+Comparative studies evaluating GCN, GAT, GraphSAGE, and GIN side-by-side on DILI tasks
+\citep{htppred2025} generally find that architecture choice matters less than the quality and
+richness of the input graph features, motivating our choice to pair a GIN encoder with
+additional non-structural modalities rather than pursuing further graph-architecture search
+alone.
+
+\subsection{Large Language Models for Molecular Property Prediction}
+A separate line of work asks whether LLMs, pretrained on text (and sometimes on SMILES strings
+treated as text), encode information useful for molecular property prediction.
+\citet{sadeghi2024canllm} directly probe whether LLMs understand molecules, finding that LLM
+embeddings of SMILES strings capture meaningful chemical structure despite not being trained
+with any explicit graph or 3D-structure objective. Multimodal frameworks such as GIT-Mol
+\citep{gitmol2024} combine transformer encoders of SMILES text with equivariant GNN structural
+encoders and image encoders of 2D depictions in a shared latent space via contrastive learning,
+reporting improvements of 5--10\% in property-prediction accuracy over unimodal baselines.
+M$^2$LLM \citep{m2llm2025} similarly fuses multiple molecular views through an LLM backbone.
+DeepGPT-DILI \citep{le2026deepgptdili} is, to our knowledge, the first DILI-specific study to
+incorporate frozen general-purpose LLM (OpenAI \texttt{text-embedding-3-large}) embeddings
+alongside fingerprint and graph features, reporting that although the LLM-only submodel is a
+weak learner in isolation (AUC $<$ 0.70), it contributes a non-redundant $\sim$9\% ensemble
+weight and measurably improves final ensemble precision. This finding directly motivates our
+architectural choice to retain a dedicated LLM-embedding branch rather than treating LLM
+information as merely an auxiliary feature.
+
+\subsection{Biomedical Language Model Embeddings}
+General-purpose LLM embeddings are not trained on biomedical corpora and may under-represent
+pharmacological and toxicological semantics relevant to DILI. Domain-specific alternatives such
+as BioBERT \citep{lee2020biobert}, pretrained on PubMed abstracts and PubMed Central full-text
+articles, and PubMedBERT, pretrained from scratch on biomedical text, have been shown to
+outperform general-domain language models on biomedical named entity recognition, relation
+extraction, and question answering. In the drug-property setting specifically,
+\citet{biotextembedding2022} show that biomedical text embeddings of drug descriptions improve
+downstream property-prediction models, and that domain-adapted ``bio-concept'' embeddings
+outperform both generic corpora embeddings and BioBERT embeddings on this task. LLM-enhanced
+multimodal frameworks for drug--drug interaction prediction \citep{llmddi2025} likewise report
+that BioBERT-derived textual representations of drug descriptions carry pharmacologically
+meaningful signal that complements structural fingerprints. These findings motivate our use of a
+\emph{frozen, biomedical-domain} LLM (rather than a general-purpose LLM as in
+\citet{le2026deepgptdili}) as the text-embedding branch of the proposed architecture.
+
+\subsection{LLM-Extracted Structured Evidence for Drug Safety}
+Beyond dense embeddings, LLMs can be prompted to extract structured, interpretable evidence from
+unstructured biomedical text. HELIOT uses an LLM-based clinical decision support system to
+extract patient-specific adverse drug reaction evidence from clinical narratives
+\citep{helios2024pharmacovigilance}. Comparative studies of GPT, Llama, and Mixtral for
+extracting adverse reactions from structured product labels \citep{ade_extraction_labels2025}
+show that generative LLMs can reliably extract safety-relevant fields (e.g., organ system
+affected, reaction severity, causality language) when appropriately prompted, though performance
+is sensitive to prompting strategy and term complexity. We build on this literature by using an
+LLM not only to embed compound-level text (mechanism of action, known toxicity narratives
+crawled from PubChem/ChEMBL, as in the DeepGPT-DILI data-preparation pipeline) but also to
+extract a small set of structured, auditable evidence fields (e.g., known hepatotoxic
+substructure alerts, reactive-metabolite flags, organ-specificity claims) that are fed to the
+classifier as discrete features alongside the dense embedding, improving interpretability
+relative to an embedding-only approach.
+
+\subsection{Continual Learning and Replay-Based Methods in Cheminformatics}
+Most DILI models, including both benchmarks merged in this work, are trained once on a fixed
+dataset and never updated. In practice, hepatotoxicity knowledge bases such as DILIRank and
+DILIst are periodically revised and expanded (DILIRank 2.0 added roughly 300 compounds approved
+between 2010--2021 to the original 1{,}036-compound DILIRank), and a deployed model should ideally
+incorporate new compound cohorts without retraining from scratch and without catastrophically
+forgetting previously learned compounds. \citet{dellinger2022catastrophicgraph} establish that
+catastrophic forgetting is a serious problem specifically for graph neural networks performing
+graph classification, not just for the image/sequence domains where continual learning is more
+commonly studied. \citet{molpropcl2024} directly study catastrophic forgetting in molecular
+property prediction across sequential episodes (e.g., ChEMBL followed by Tox21, or QM9 followed
+by ANI-1), finding that naive sequential fine-tuning substantially degrades performance on
+earlier tasks. Replay-based methods, which store and rehearse a small memory buffer of past
+examples alongside new-task data, are consistently reported as the most effective mitigation,
+particularly when combined with regularization. iCaRL \citep{rebuffi2017icarl} popularized
+herding-based exemplar selection, choosing the subset of stored examples whose feature-space mean
+best approximates the true class mean, as an effective and simple buffer-construction strategy;
+subsequent work notes that buffer-selection strategy (herding, balanced sampling, or
+relationship-preserving selection) materially affects downstream performance and mitigates
+sampling bias. We adopt a herding-style replay buffer as our default and additionally explore
+using the LLM to generate replay-selection metadata (e.g., flagging structurally rare or
+mechanistically distinct compounds as high priority for retention), building on the same
+LLM-extraction pipeline used for structured evidence (Section~\ref{sec:evidence}).
+
+\section{Materials and Methods}
+
+\subsection{Dataset Construction and Verification}
+\label{sec:dataset}
+
+We construct a merged DILI benchmark from two independently published, non-identical datasets:
+DeepGPT-DILI (1{,}527 compounds, PaDEL fingerprints) \citep{le2026deepgptdili} and DMFPGA
+(1{,}888 compounds, ECFP+MACCS fingerprints) \citep{wang2024dmfpga}. All SMILES strings were
+canonicalized with RDKit (isomeric canonical SMILES) to identify overlapping compounds. The two
+datasets overlap substantially but not completely: 1{,}306 compounds appear in both source
+datasets (Jaccard similarity 0.627), while 211 and 566 compounds are unique to DeepGPT-DILI and
+DMFPGA, respectively.
+
+\paragraph{Internal label-conflict resolution.} Within the union of both datasets, we identified
+7 unique compounds whose canonical SMILES mapped to two different binary labels (i.e., the same
+compound was entered twice, with contradictory labels, within a single source file --- not a
+cross-dataset disagreement). We resolved each conflict against the compound's official FDA
+DILIRank 2.0 classification where available: 4 conflicts had a determinate (non-Ambiguous) FDA
+verdict and were corrected and retained (Metronidazole, Isosorbide Dinitrate, Fosphenytoin,
+Varenicline); the remaining 3 were excluded because the FDA's own DILIRank classification was
+itself ``Ambiguous-DILI-concern'' for two of them (Ceftizoxime, Fluvoxamine), or because no
+authoritative record could be matched by name (Diethylenetriaminepentaacetic acid, which also
+appeared as an exact-duplicate-SMILES row within one source, consistent with a data-entry error).
+
+\paragraph{Cross-checking against FDA ground truth.} We further cross-referenced the full merged
+set (not only the internal conflicts) against two independent FDA sources: DILIRank 2.0
+\citep{chen2016dilirank} (matched 281/2{,}080 compounds by canonical SMILES; 238 with a
+determinate label) and DILIst \citep{thakkar2020dilist} (matched 601/2{,}080 compounds; downloaded
+directly from the FDA Liver Toxicity Knowledge Base, 1{,}279 compounds, 768 positive/511
+negative, exactly matching the published Thakkar et al. counts). Of the 238 DILIRank2-matched
+compounds, 17 disagreed with the merged dataset's original label (e.g., Isotretinoin, which
+carries an FDA black-box hepatotoxicity warning, was labeled non-hepatotoxic in both source
+benchmarks); all 17 were corrected to the FDA label. Of the 601 DILIst-matched compounds, 59
+disagreed; a three-way tie-break against DILIRank2 showed DILIRank2 agreed with the original
+merged label in 9/9 checkable cases and with DILIst in 0/9 --- consistent with DILIst's stricter,
+multi-source-concordance labeling criterion reclassifying some DILIRank ``low-evidence positive''
+compounds as negative, a methodological difference rather than an error --- so these 59 were left
+uncorrected. In total, 636/2{,}080 compounds (30.6\%) were cross-checked against at least one
+authoritative FDA source; the remaining 69.4\% rely on the original source publications' curation
+and could not be independently verified. The final merged dataset comprises \textbf{2{,}080
+unique compounds} (1{,}243 positive / 837 negative).
+
+\paragraph{Feature extraction.} PaDEL-Descriptor \citep{yap2011padel} was used to compute the
+full 16{,}092-bit fingerprint representation (12 fingerprint families: Fingerprinter, Extended,
+EState, GraphOnly, MACCS, PubChem, Substructure(+Count), Klekota--Roth(+Count), AtomPairs2D(+Count))
+for every compound, using a custom descriptor-type configuration since PaDEL's default
+configuration enables only the 881-bit PubChem fingerprint. During extraction we identified and
+root-caused a silent failure mode: a single malformed SMILES using non-standard dative-bond
+notation (\texttt{->}, representing a gold--thioglucose coordination complex) caused PaDEL's
+underlying CDK file reader to abort processing of all subsequent records in the input file,
+silently truncating 63/2{,}080 compounds with no visible error. We corrected the offending SMILES
+to its standard PubChem canonical form (an ionic-pair representation) and re-extracted the
+remaining records, recovering fingerprints for all 2{,}080 compounds with zero exclusions
+attributable to this failure mode.
+
+\subsection{Baseline Evaluation of the Merged Dataset}
+\label{sec:baseline}
+As a first, deliberately simple check of whether the merged dataset is usable for supervised
+learning, we trained an XGBoost classifier (500 estimators, max depth 6, learning rate 0.05, no
+dimensionality reduction) directly on the raw 16{,}092-bit fingerprint representation, under
+5-fold stratified cross-validation. \todo{Report Random Forest / Logistic Regression baselines
+here as well; both were run and are included in Section~\ref{sec:results}.}
+
+\subsection{Proposed Multimodal Architecture}
+\label{sec:architecture}
+We propose to replace the ensemble-style, late-fusion architecture used in both source
+benchmarks with a single jointly-trained multimodal network with three input branches feeding
+a shared fusion layer and classifier head:
+
+\begin{enumerate}
+  \item \textbf{Graph Isomorphism Network (GIN) molecular encoder.} Each compound is represented
+  as a molecular graph (atom nodes with atomic-number, degree, hybridization, and formal-charge
+  features; bonds as edges) using RDKit/DeepChem featurization, and encoded with stacked
+  \texttt{GINConv} layers (PyTorch Geometric), followed by global mean+add pooling. GIN is chosen
+  over the GCN used in \citet{le2026deepgptdili} and the GAT-inspired module used in
+  \citet{wang2024dmfpga} for its provably greater discriminative power under the
+  Weisfeiler--Leman graph-isomorphism test, which is expected to matter for distinguishing
+  hepatotoxicity-relevant substructural motifs that differ only in fine local connectivity.
+  \item \textbf{Frozen biomedical LLM text embeddings.} Compound-level text (mechanism of action,
+  known toxicity narrative, indication) is crawled from PubChem/ChEMBL as in
+  \citet{le2026deepgptdili}'s data-preparation pipeline, and encoded with a \emph{frozen}
+  biomedical-domain LLM (e.g., BioBERT/PubMedBERT-family encoder) rather than a general-purpose
+  LLM, motivated by the domain-adaptation evidence in Section~2.3. The embedding is not
+  fine-tuned; only a small trainable projection head is learned on top of it.
+  \item \textbf{LLM-extracted structured evidence.} \label{sec:evidence} The same LLM is prompted
+  to extract a fixed schema of structured, auditable evidence fields from the compound's text
+  (e.g., presence/absence of known reactive-metabolite formation, organ-specificity claims,
+  hepatotoxic structural-alert flags), which are encoded as a low-dimensional discrete/categorical
+  feature vector and concatenated with the dense embedding branch. This provides an
+  interpretability channel that is auditable independent of the dense embedding.
+\end{enumerate}
+The three branches are concatenated and passed through a shared fusion MLP and a final
+classification head, trained end-to-end (with the LLM branches frozen) --- in contrast to the
+weighted soft-voting ensemble of independently trained submodels used in
+\citet{le2026deepgptdili}, which we consider poorly suited to continual learning because replay
+and regularization-based continual-learning methods act on a single set of shared parameters.
+
+\subsection{Replay-Based Continual Learning Protocol}
+\label{sec:cl}
+To support incremental incorporation of new compound cohorts (e.g., future DILIRank/DILIst
+revisions) without retraining from scratch, we propose to train the fused classifier under a
+task-incremental replay protocol: compounds are partitioned into sequential tasks (e.g., by
+approval-date cohort or by source dataset), and at each task boundary a herding-based exemplar
+buffer \citep{rebuffi2017icarl} retains a fixed budget of previously seen compounds, selected to
+best approximate the class-conditional mean of the fused representation, for rehearsal alongside
+new-task data. As an extension beyond standard herding, we will evaluate using the same LLM
+evidence-extraction pipeline (Section~\ref{sec:evidence}) to generate replay-selection metadata
+--- e.g., flagging mechanistically rare or structurally atypical compounds for preferential
+retention in the buffer --- on the hypothesis that LLM-derived semantic rarity is a useful
+complement to purely feature-space herding criteria. \todo{Define task boundaries concretely
+(e.g., DILIRank-2.0-only-vs-DILIst-only cohorts, or approval-year cohorts), implement the replay
+loop, and report task-incremental accuracy/AUC together with backward-transfer and
+forgetting-measure metrics once trained.}
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Baseline Results on the Merged Dataset}
+Table~\ref{tab:baseline} reports single-split and 5-fold cross-validated results for classical
+baselines (Logistic Regression, Random Forest, XGBoost) trained directly on the raw 16{,}092-bit
+PaDEL fingerprint representation of the merged 2{,}080-compound dataset, with no dimensionality
+reduction.
+
+\begin{table}[h]
+\centering
+\caption{Baseline model performance on the merged 2{,}080-compound dataset (16{,}092 raw PaDEL fingerprint features, no PCA).}
+\label{tab:baseline}
+\begin{tabular}{lccccc}
+\toprule
+Model & Split & Train AUC & Test AUC & Accuracy & Precision/Recall \\
+\midrule
+Logistic Regression & 80/20 single split & 0.859 & 0.724 & 0.712 & 0.726 / 0.831 \\
+Random Forest & 80/20 single split & 0.999 & 0.780 & 0.769 & 0.791 / 0.835 \\
+XGBoost & 80/20 single split & 0.999 & 0.770 & 0.731 & 0.758 / 0.807 \\
+XGBoost & 5-fold stratified CV & --- & $0.767 \pm 0.007$ & $0.728 \pm 0.010$ & $0.746\pm0.008$ / $0.827\pm0.028$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For reference, the original single-source benchmarks report substantially higher AUC on their
+respective (smaller, single-curation-pipeline) datasets: XGBoost on the raw PaDEL fingerprints of
+the 1{,}527-compound DeepGPT-DILI dataset reproduces to AUC $=0.9142$ (we verified this exactly by
+loading the original authors' saved model artifact and re-evaluating on their held-out test set),
+and the DMFPGA architecture reports AUC $=0.935$ on the 1{,}888-compound single-source dataset
+\citep{wang2024dmfpga}. The $\sim$0.77 AUC obtained on the 2{,}080-compound merged dataset is
+therefore a genuine and reproducible drop (5-fold CV standard deviation of only $\pm0.007$, not
+sampling noise), not an artifact of any single evaluation split. Random Forest and XGBoost both
+show near-perfect training AUC ($\approx 0.999$) alongside test AUC of only 0.77--0.78, indicating
+substantial overfitting given the high feature-to-sample ratio (16{,}092 features vs.\ 1{,}664
+training compounds).
+
+\subsection{Dimensionality Reduction and Additional Baselines}
+Following the ablation protocol of \citet{le2026deepgptdili} (their Section 3.3), we swept PCA
+component count on the same 16{,}092-bit fingerprint representation and re-evaluated XGBoost under
+5-fold CV (Table~\ref{tab:pca}). The pattern matches the original single-source-dataset finding
+closely: AUC rises sharply with the first few dozen components, peaks around 100--200, and
+declines beyond that, consistent with the interpretation that a large fraction of the raw
+16{,}092 bits are redundant or near-constant (we independently found 7{,}062/16{,}092 bits to be
+constant across the merged dataset; Section~\ref{sec:dataset}).
+
+\begin{table}[h]
+\centering
+\caption{PCA component sweep on the merged dataset (XGBoost, 5-fold stratified CV).}
+\label{tab:pca}
+\begin{tabular}{ccc}
+\toprule
+PCA components & Explained variance & AUC (5-fold CV) \\
+\midrule
+10  & 0.913 & $0.7225 \pm 0.0163$ \\
+50  & 0.960 & $0.7543 \pm 0.0146$ \\
+100 & 0.973 & $0.7616 \pm 0.0167$ \\
+\textbf{200} & \textbf{0.983} & $\mathbf{0.7621 \pm 0.0059}$ \\
+500 & 0.993 & $0.7560 \pm 0.0081$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We additionally trained, on this same merged dataset and identical 5-fold splits, the remaining
+non-LLM-API baselines described in \citet{le2026deepgptdili} Table 2: a GCN over RDKit-derived
+molecular graphs (atom features: element, degree, H-count, formal charge, hybridization,
+aromaticity, ring membership --- 40 dimensions, matching the original feature width), three frozen
+pretrained transformer encoders (DistilBERT, a SMILES-pretrained BERT, and ModernBERT) with a
+downstream MLP classifier, and an attention-based GRU (AttRNN, Bahdanau attention) over
+character-tokenized SMILES. We were unable to reproduce the two OpenAI-embedding rows
+(\texttt{text-embedding-3-large}--based MLP-LLM and MLP-OpenAI-PCA) or any ensemble including that
+branch, since no OpenAI API key was available in our environment; this is a known limitation
+of the present draft, not a methodological choice, and is left for future work
+(Section~\ref{sec:conclusion}). Table~\ref{tab:full_baselines} reports the resulting AUCs; the two
+ensembles (FP-G-Ens, combining fingerprint and graph scores, and FP-G-AttRNN, additionally
+including the sequence-model score) use out-of-fold predictions from identical 5-fold splits
+combined via the same non-negative, sum-to-one weight-optimization objective as
+\citet{le2026deepgptdili}.
+
+\begin{table}[h]
+\centering
+\caption{Full baseline comparison on the merged 2{,}080-compound dataset (5-fold stratified CV
+unless noted). OpenAI-embedding rows could not be reproduced (no API key available).}
+\label{tab:full_baselines}
+\begin{tabular}{lcc}
+\toprule
+Model & Features & AUC \\
+\midrule
+XGB-Base & 16{,}092 raw fingerprint & $0.7671 \pm 0.0069$ \\
+XGB-FP-PCA & PCA (200) & $0.7621 \pm 0.0059$ \\
+GCN & atom/bond graph (40-dim node) & $0.6872$--$0.6914$ \\
+distilbert-base & 768-dim frozen embedding & $0.6816 \pm 0.0388$ \\
+bert-base-smiles & 768-dim frozen embedding & $0.6816 \pm 0.0310$ \\
+ModernBERT-base & 768-dim frozen embedding & $0.6873 \pm 0.0270$ \\
+AttRNN & Bahdanau-attention GRU on SMILES & $0.6844$--$0.7125$ \\
+MLP-LLM (OpenAI) & 3072-dim embedding & \todo{no API key} \\
+MLP-OpenAI-PCA & PCA(10) of OpenAI embedding & \todo{no API key} \\
+\midrule
+FP-G-Ens (2 scores) & fingerprint + graph & $0.7629$ \\
+FP-G-AttRNN (3 scores) & fingerprint + graph + sequence & $0.7664$ \\
+FP-G-OpenAI-Ens/ARNN & (4 scores, incl.\ OpenAI) & \todo{no API key} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two findings depart from \citet{le2026deepgptdili}'s Table 2 in a way we consider informative.
+First, every non-fingerprint modality (GCN, all three frozen transformer embeddings, AttRNN)
+underperforms the fingerprint-based XGBoost baseline by a wider relative margin on our merged
+dataset than on the original single-source dataset. Second, and more strikingly, the weighted
+ensembles do \emph{not} improve on the fingerprint-only baseline here (FP-G-AttRNN AUC
+$0.7664$ vs.\ XGB-Base $0.7671$ --- statistically indistinguishable, and FP-G-Ens is slightly
+\emph{worse} than XGB-Base alone), whereas \citet{le2026deepgptdili} report a consistent,
+if modest, ensemble improvement over their best single learner (AUC $0.917 \to 0.921$) on their
+single-source dataset. We interpret this as further evidence for the heterogeneous-labeling
+hypothesis of Section~\ref{sec:dataset}: when a sizable fraction of training labels are drawn
+from differently curated sources, weaker auxiliary modalities (graph, sequence) appear to
+contribute noise rather than complementary signal to the ensemble, whereas on a single
+coherently-labeled benchmark they contribute a small but genuine complementary signal.
+
+\todo{Results for the proposed GIN + frozen biomedical LLM embeddings + LLM-extracted evidence
+architecture (Section~\ref{sec:architecture}), and for the replay-based continual learning
+protocol (Section~\ref{sec:cl}), to be added once implemented and trained.}
+
+\section{Discussion}
+
+The baseline results in Section~\ref{sec:results} indicate that combining two independently
+curated, published DILI benchmarks is not a ``free'' way to obtain a larger training set: model
+performance measured by cross-validated AUC drops substantially relative to either source
+benchmark evaluated alone, even after de-duplication and partial FDA-based label verification.
+We attribute this primarily to heterogeneous label-generation methodology between the two source
+datasets rather than to any single identifiable batch of mislabeled compounds: only 30.6\% of the
+merged compounds could be independently cross-checked against an authoritative FDA source, and
+even among the checkable compounds we found a non-trivial rate of correctable disagreement
+(17/238, 7.1\%, against DILIRank2). We consider this an informative negative/cautionary result
+for the field: DILI benchmark-merging studies should report cross-validated performance on the
+merged set relative to each source set, and should document their label-conflict resolution
+methodology with the same rigor as their headline predictive-performance claims.
+
+A second, related observation from Section~\ref{sec:results} is that the ensembling strategy that
+improves performance on a single coherently-labeled benchmark \citep{le2026deepgptdili} does not
+transfer to our merged, heterogeneously-labeled setting: FP-G-Ens and FP-G-AttRNN are statistically
+indistinguishable from (or slightly worse than) the fingerprint-only XGBoost baseline, whereas the
+original paper reports a consistent ensemble gain. Weighted soft-voting ensembles implicitly assume
+that each modality's errors are at least partially independent of, and uncorrelated with, the
+noise in the labels themselves; when label noise is shared across the whole dataset (as it is here,
+since every modality is trained and evaluated against the same partially-unverifiable merged
+labels), a weak auxiliary learner's errors may correlate with labeling noise rather than being
+independent of it, reducing the ensemble's ability to average out that noise. This suggests that
+practitioners merging heterogeneous DILI (or other toxicology) benchmarks should not assume that
+multimodal ensembling strategies validated on a single clean benchmark will transfer unchanged, and
+should re-validate ensemble weighting on the merged data rather than reusing published weights or
+architectures wholesale.
+
+\todo{Discuss results of the proposed GIN+LLM+evidence architecture once available: (i) whether
+domain-specific biomedical LLM embeddings outperform the general-purpose embeddings used in
+\citet{le2026deepgptdili}; (ii) whether structured evidence extraction adds predictive value
+beyond the dense embedding alone, and whether it improves interpretability in practice; (iii)
+whether GIN outperforms the GCN/GAT baselines on this specific merged, heterogeneously-labeled
+dataset; (iv) task-incremental forgetting and backward-transfer results for the replay-based
+continual learning protocol, including whether LLM-generated replay-selection metadata improves
+over standard herding-based exemplar selection.}
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+We presented a transparent, FDA-verified methodology for merging two independently published DILI
+benchmarks into a 2{,}080-compound dataset, and showed that this merging measurably reduces
+cross-validated predictive performance relative to either source benchmark, a finding we argue is
+scientifically informative rather than a pipeline error. We further proposed a multimodal
+architecture --- a GIN molecular encoder, frozen biomedical LLM text embeddings, and
+LLM-extracted structured mechanistic evidence, trained under a replay-based continual learning
+protocol --- designed to (a) better exploit heterogeneous evidence sources than the ensemble
+architectures used in the two source benchmarks, and (b) support incremental extension to future
+compound cohorts without retraining from scratch. \todo{Future work: complete implementation and
+evaluation of the proposed architecture; ablate each of the three input branches; evaluate the
+replay-based continual learning protocol under realistic task-incremental splits; and consider
+external validation on DILIRank-2.0-only compounds not present in DILIst, addressing the lack of
+external validation noted as a limitation in \citet{le2026deepgptdili}.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
