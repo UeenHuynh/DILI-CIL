@@ -1,0 +1,29 @@
+{
+  "name": "Broad merged DILI excluding exact FDA vLess/Ambiguous matches",
+  "endpoint_definition": "Original merged binary label retained. Only compounds exactly matched to FDA DILIRank vLess-DILI-concern or Ambiguous-DILI-concern are removed; vMost, vNo, and unmatched compounds are retained.",
+  "input": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+  "fda_match_input": "reports/fda_crosscheck_matched.csv",
+  "output": "features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv",
+  "splits": "data/splits/merged_without_fda_vless_ambiguous_cv5_seed42.csv",
+  "sha256": "86e38df4b7d366abf3014f80f68f6e246dc0138c8281c4c45de14038111a61c5",
+  "n_input": 2080,
+  "n_retained": 1953,
+  "n_excluded": 127,
+  "excluded_status_counts": {
+    "vLess-DILI-concern": 84,
+    "Ambiguous-DILI-concern": 43
+  },
+  "fda_matched_status_counts_before_filter": {
+    "vMost-DILI-concern": 104,
+    "vLess-DILI-concern": 84,
+    "vNo-DILI-concern": 50,
+    "Ambiguous-DILI-concern": 43
+  },
+  "label_counts": {
+    "0": 815,
+    "1": 1138
+  },
+  "folds": 5,
+  "seed": 42,
+  "warning": "This is a label-filtered variant of the merged endpoint, not the original 2,080-compound benchmark. Report it separately."
+}

@@ -1,0 +1,423 @@
+{
+  "source": "EPA ToxCast / invitrodb v4.3 local download",
+  "created_at_utc": "2026-07-13T05:26:47.376640+00:00",
+  "input_dir": "data/external/toxcast_v43",
+  "file_count": 7,
+  "files": [
+    {
+      "path": "DB_release_README_SUMMARY.pdf",
+      "suffix": ".pdf",
+      "bytes": 171736
+    },
+    {
+      "path": "INVITRODB_SUMMARY.zip",
+      "suffix": ".zip",
+      "bytes": 7502075199
+    },
+    {
+      "path": "analytical_qc_invitrodb_v4_3_AUG2024.xlsx",
+      "suffix": ".xlsx",
+      "bytes": 2915329
+    },
+    {
+      "path": "assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+      "suffix": ".xlsx",
+      "bytes": 1088201
+    },
+    {
+      "path": "assay_target_mappings_invitrodb_v4_3_AUG2024.xlsx",
+      "suffix": ".xlsx",
+      "bytes": 97652
+    },
+    {
+      "path": "cytotox_invitrodb_v4_3_AUG2024.xlsx",
+      "suffix": ".xlsx",
+      "bytes": 943302
+    },
+    {
+      "path": "invitrodb_v4_3_summary_files.zip",
+      "suffix": ".zip",
+      "bytes": 7508518140
+    }
+  ],
+  "tabular_schemas": [
+    {
+      "path": "cytotox_invitrodb_v4_3_AUG2024.xlsx",
+      "sheets": {
+        "Sheet 1": [
+          "chid",
+          "casn",
+          "chnm",
+          "dsstox_substance_id",
+          "cytotox_median_raw",
+          "cytotox_mad",
+          "global_mad",
+          "cytotox_median_log",
+          "cytotox_median_um",
+          "cytotox_lower_bound_um",
+          "ntested",
+          "nhit",
+          "cytotox_lower_bound_log",
+          "created_date"
+        ]
+      },
+      "columns": [
+        "casn",
+        "chid",
+        "chnm",
+        "created_date",
+        "cytotox_lower_bound_log",
+        "cytotox_lower_bound_um",
+        "cytotox_mad",
+        "cytotox_median_log",
+        "cytotox_median_raw",
+        "cytotox_median_um",
+        "dsstox_substance_id",
+        "global_mad",
+        "nhit",
+        "ntested"
+      ],
+      "schema_hints": {
+        "chemical_identifier": [
+          "chid"
+        ],
+        "endpoint_identifier": [],
+        "activity_or_potency": []
+      }
+    },
+    {
+      "path": "assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+      "sheets": {
+        "annotations_combined": [
+          "aid",
+          "asid",
+          "assay_name",
+          "assay_desc",
+          "timepoint_hr",
+          "ncbi_taxon_id",
+          "organism",
+          "tissue",
+          "cell_format",
+          "cell_free_component_source",
+          "cell_short_name",
+          "cell_growth_mode",
+          "assay_footprint",
+          "assay_format_type",
+          "assay_format_type_sub",
+          "content_readout_type",
+          "dilution_solvent",
+          "dilution_solvent_percent_max",
+          "assay_source_name",
+          "assay_source_long_name",
+          "assay_source_desc",
+          "acid",
+          "assay_component_name",
+          "assay_component_desc",
+          "assay_component_target_desc",
+          "parameter_readout_type",
+          "assay_design_type",
+          "assay_design_type_sub",
+          "biological_process_target",
+          "detection_technology_type",
+          "detection_technology_type_sub",
+          "detection_technology",
+          "key_assay_reagent_type",
+          "key_assay_reagent",
+          "technological_target_type",
+          "technological_target_type_sub",
+          "aeid",
+          "assay_component_endpoint_name",
+          "export_ready",
+          "internal_ready",
+          "assay_component_endpoint_desc",
+          "assay_function_type",
+          "normalized_data_type",
+          "burst_assay",
+          "key_positive_control",
+          "signal_direction",
+          "intended_target_type",
+          "intended_target_type_sub",
+          "intended_target_family",
+          "intended_target_family_sub",
+          "cell_viability_assay",
+          "data_usability",
+          "clowder_uid",
+          "assay_title",
+          "assay_objectives",
+          "assay_throughput",
+          "scientific_principles",
+          "biological_responses",
+          "analytical_description",
+          "basic_procedures",
+          "experimental_system",
+          "xenobiotic_biotransformation",
+          "proprietary_elements"
+        ],
+        "assay": [
+          "aid",
+          "asid",
+          "assay_name",
+          "assay_desc",
+          "timepoint_hr",
+          "ncbi_taxon_id",
+          "organism",
+          "tissue",
+          "cell_format",
+          "cell_free_component_source",
+          "cell_short_name",
+          "cell_growth_mode",
+          "assay_footprint",
+          "assay_format_type",
+          "assay_format_type_sub",
+          "content_readout_type",
+          "dilution_solvent",
+          "dilution_solvent_percent_max"
+        ],
+        "assay_component": [
+          "acid",
+          "aid",
+          "assay_component_name",
+          "assay_component_desc",
+          "assay_component_target_desc",
+          "parameter_readout_type",
+          "assay_design_type",
+          "assay_design_type_sub",
+          "biological_process_target",
+          "detection_technology_type",
+          "detection_technology_type_sub",
+          "detection_technology",
+          "key_assay_reagent_type",
+          "key_assay_reagent",
+          "technological_target_type",
+          "technological_target_type_sub"
+        ],
+        "assay_component_endpoint": [
+          "aeid",
+          "acid",
+          "assay_component_endpoint_name",
+          "export_ready",
+          "internal_ready",
+          "assay_component_endpoint_desc",
+          "assay_function_type",
+          "normalized_data_type",
+          "burst_assay",
+          "key_positive_control",
+          "signal_direction",
+          "intended_target_type",
+          "intended_target_type_sub",
+          "intended_target_family",
+          "intended_target_family_sub",
+          "cell_viability_assay",
+          "data_usability"
+        ]
+      },
+      "columns": [
+        "acid",
+        "aeid",
+        "aid",
+        "analytical_description",
+        "asid",
+        "assay_component_desc",
+        "assay_component_endpoint_desc",
+        "assay_component_endpoint_name",
+        "assay_component_name",
+        "assay_component_target_desc",
+        "assay_desc",
+        "assay_design_type",
+        "assay_design_type_sub",
+        "assay_footprint",
+        "assay_format_type",
+        "assay_format_type_sub",
+        "assay_function_type",
+        "assay_name",
+        "assay_objectives",
+        "assay_source_desc",
+        "assay_source_long_name",
+        "assay_source_name",
+        "assay_throughput",
+        "assay_title",
+        "basic_procedures",
+        "biological_process_target",
+        "biological_responses",
+        "burst_assay",
+        "cell_format",
+        "cell_free_component_source",
+        "cell_growth_mode",
+        "cell_short_name",
+        "cell_viability_assay",
+        "clowder_uid",
+        "content_readout_type",
+        "data_usability",
+        "detection_technology",
+        "detection_technology_type",
+        "detection_technology_type_sub",
+        "dilution_solvent",
+        "dilution_solvent_percent_max",
+        "experimental_system",
+        "export_ready",
+        "intended_target_family",
+        "intended_target_family_sub",
+        "intended_target_type",
+        "intended_target_type_sub",
+        "internal_ready",
+        "key_assay_reagent",
+        "key_assay_reagent_type",
+        "key_positive_control",
+        "ncbi_taxon_id",
+        "normalized_data_type",
+        "organism",
+        "parameter_readout_type",
+        "proprietary_elements",
+        "scientific_principles",
+        "signal_direction",
+        "technological_target_type",
+        "technological_target_type_sub",
+        "timepoint_hr",
+        "tissue",
+        "xenobiotic_biotransformation"
+      ],
+      "schema_hints": {
+        "chemical_identifier": [],
+        "endpoint_identifier": [
+          "acid",
+          "aeid",
+          "aid"
+        ],
+        "activity_or_potency": []
+      }
+    },
+    {
+      "path": "analytical_qc_invitrodb_v4_3_AUG2024.xlsx",
+      "sheets": {
+        "Sheet 1": [
+          "analytical_qc_id",
+          "dsstox_substance_id",
+          "chnm",
+          "spid",
+          "qc_level",
+          "pass_or_caution",
+          "t0",
+          "t4",
+          "stability_call",
+          "annotation",
+          "flags",
+          "average_mass",
+          "log10_vapor_pressure_OPERA_pred",
+          "logKow_octanol_water_OPERA_pred",
+          "created_date"
+        ]
+      },
+      "columns": [
+        "analytical_qc_id",
+        "annotation",
+        "average_mass",
+        "chnm",
+        "created_date",
+        "dsstox_substance_id",
+        "flags",
+        "log10_vapor_pressure_OPERA_pred",
+        "logKow_octanol_water_OPERA_pred",
+        "pass_or_caution",
+        "qc_level",
+        "spid",
+        "stability_call",
+        "t0",
+        "t4"
+      ],
+      "schema_hints": {
+        "chemical_identifier": [],
+        "endpoint_identifier": [],
+        "activity_or_potency": []
+      }
+    },
+    {
+      "path": "assay_target_mappings_invitrodb_v4_3_AUG2024.xlsx",
+      "sheets": {
+        "Sheet 1": [
+          "aeid",
+          "assay_component_endpoint_name.x",
+          "assay_component_endpoint_name.y",
+          "target_id",
+          "target_type",
+          "official_full_name",
+          "official_symbol",
+          "ncbi_taxon_id"
+        ]
+      },
+      "columns": [
+        "aeid",
+        "assay_component_endpoint_name.x",
+        "assay_component_endpoint_name.y",
+        "ncbi_taxon_id",
+        "official_full_name",
+        "official_symbol",
+        "target_id",
+        "target_type"
+      ],
+      "schema_hints": {
+        "chemical_identifier": [],
+        "endpoint_identifier": [
+          "aeid"
+        ],
+        "activity_or_potency": []
+      }
+    }
+  ],
+  "zip_archives": [
+    {
+      "path": "invitrodb_v4_3_summary_files.zip",
+      "members": [
+        "INVITRODB_SUMMARY.zip",
+        "assay_target_mappings_invitrodb_v4_3_AUG2024.xlsx",
+        "cytotox_invitrodb_v4_3_AUG2024.xlsx",
+        "assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+        "analytical_qc_invitrodb_v4_3_AUG2024.xlsx",
+        "DB_release_README_SUMMARY.pdf"
+      ]
+    },
+    {
+      "path": "INVITRODB_SUMMARY.zip",
+      "members": [
+        "analytical_qc_invitrodb_v4_3_AUG2024.RData",
+        "analytical_qc_invitrodb_v4_3_AUG2024.xlsx",
+        "assay_annotations_invitrodb_v4_3_AUG2024.RData",
+        "assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+        "assay_quality_invitrodb_v4_3_AUG2024.RData",
+        "assay_quality_invitrodb_v4_3_AUG2024.xlsx",
+        "assay_target_mappings_invitrodb_v4_3_AUG2024.RData",
+        "assay_target_mappings_invitrodb_v4_3_AUG2024.xlsx",
+        "cytotox_invitrodb_v4_3_AUG2024.RData",
+        "cytotox_invitrodb_v4_3_AUG2024.xlsx",
+        "endocrine_models/",
+        "endocrine_models/ar.er.lit.Rdata",
+        "endocrine_models/ar.er.lit.xlsx",
+        "endocrine_models/ar.er.qsar.Rdata",
+        "endocrine_models/ar.er.qsar.xlsx",
+        "endocrine_models/ht.h295r.model.Rdata",
+        "endocrine_models/ht.h295r.model.xlsx",
+        "endocrine_models/toxcast_ar_pathway_model_scores.Rdata",
+        "endocrine_models/toxcast_ar_pathway_model_scores.xlsx",
+        "endocrine_models/toxcast_er_pathway_model_scores.Rdata",
+        "endocrine_models/toxcast_er_pathway_model_scores.xlsx",
+        "mc4_all_model_fits_invitrodbv4_3_AUG2024.csv",
+        "mc4_all_model_fits_invitrodbv4_3_AUG2024.Rdata",
+        "mc5-6_winning_model_fits-flags_invitrodbv4_3_AUG2024.csv",
+        "mc5-6_winning_model_fits-flagsv4_3_AUG2024.Rdata",
+        "mc7_invitrodb_v4_3_AUG2024.RData",
+        "mc7_invitrodb_v4_3_AUG2024.xlsx",
+        "methods_invitrodb_v4_3_AUG2024.RData",
+        "methods_invitrodb_v4_3_AUG2024.xlsx",
+        "sc1_sc2_invitrodb_v4_3_AUG2024.RData",
+        "sc1_sc2_invitrodb_v4_3_AUG2024.xlsx"
+      ]
+    }
+  ],
+  "annotation": {
+    "status": "parsed",
+    "path": "data/external/toxcast_v43/assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+    "mitochondrial_endpoint_count": 13,
+    "catalog": "data/external/toxcast_v43_mito_endpoint_catalog.csv"
+  },
+  "activity_table_candidates": [],
+  "next_step": "Use a candidate containing chemical ID + aeid + potency/hit values; map to benchmark only by a documented identifier and preserve unmeasured assays as missing."
+}

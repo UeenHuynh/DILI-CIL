@@ -1,0 +1,54 @@
+{
+  "source": "EPA ToxCast invitrodb v4.3 mc5-6 winning model fits + DSSTox CCD public identity table",
+  "created_at_utc": "2026-07-13T05:51:10.950475+00:00",
+  "toxcast_archive": "data/external/toxcast_v43/INVITRODB_SUMMARY.zip",
+  "toxcast_member": "mc5-6_winning_model_fits-flags_invitrodbv4_3_AUG2024.csv",
+  "dsstox_archive": "data/external/toxcast_v43/DSSTox_CCD_dump_12092025_CSVs.zip",
+  "dsstox_members": [
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump1.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump2.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump3.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump4.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump5.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump6.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump7.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump8.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump9.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump10.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump11.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump12.csv",
+    "DSSTox_CCD_dump_12092025/DSSToxCCDdump13.csv"
+  ],
+  "selected_mitochondrial_aeids": [
+    "10",
+    "12",
+    "30",
+    "32",
+    "50",
+    "52",
+    "796",
+    "798",
+    "1854",
+    "2442",
+    "2444",
+    "2446",
+    "2450"
+  ],
+  "benchmark_rows": 2080,
+  "benchmark_unique_inchikey_queried": 2054,
+  "identity_status_counts": {
+    "matched": 1352,
+    "no_dsstox_match": 702,
+    "benchmark_identity_not_unique": 26
+  },
+  "toxcast_rows_scanned": 3527285,
+  "mitochondrial_activity_rows_retained": 3672,
+  "feature_coverage": {
+    "identity_matched": 1352,
+    "any_endpoint_tested": 698,
+    "any_endpoint_hit": 541
+  },
+  "missingness_policy": "No DSSTox match and no ToxCast test remain missing; a test with hitc=0 is retained as a measured inactive assay.",
+  "leakage_policy": "Endpoints are fixed from official assay annotations before DILI labels are read; DILI labels are not used in mapping or feature construction."
+}

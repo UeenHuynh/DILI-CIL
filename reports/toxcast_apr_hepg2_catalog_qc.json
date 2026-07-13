@@ -1,0 +1,17 @@
+{
+  "source": "EPA ToxCast invitrodb v4.3 assay_annotations_invitrodb_v4_3_AUG2024.xlsx",
+  "created_at_utc": "2026-07-13T05:56:49.042212+00:00",
+  "selection_policy": "Fixed APR_HepG2 high-content phenotypic endpoints at 1/24/72 h; human liver/HepG2; export_ready=1; data_usability=1; no DILI label used.",
+  "assays": [
+    "APR_HepG2_1hr",
+    "APR_HepG2_24hr",
+    "APR_HepG2_72hr"
+  ],
+  "endpoint_count": 30,
+  "endpoint_count_by_assay": {
+    "APR_HepG2_1hr": 10,
+    "APR_HepG2_24hr": 10,
+    "APR_HepG2_72hr": 10
+  },
+  "output": "data/external/toxcast_apr_hepg2_stress_endpoint_catalog.csv"
+}

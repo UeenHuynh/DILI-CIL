@@ -1,0 +1,24 @@
+{
+  "name": "FDA DILIRank vMost-vs-vNo high-confidence DILI endpoint",
+  "endpoint_definition": "Positive=vMost-DILI-concern; negative=vNo-DILI-concern; vLess, Ambiguous and no exact FDA match excluded.",
+  "data_input": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+  "fda_match_input": "reports/fda_crosscheck_matched.csv",
+  "output": "features/fda_vmost_vs_vno_padel_16092.csv",
+  "splits": "data/splits/fda_vmost_vno_random_cv5_seed42.csv",
+  "data_sha256": "3e50775bd1abcdab88c3e6277026008623bc5e34edcf102c64cdd25f21b4bb80",
+  "n_retained": 154,
+  "label_counts": {
+    "0": 50,
+    "1": 104
+  },
+  "fda_matched_source_counts_before_filter": {
+    "vMost-DILI-concern": 104,
+    "vLess-DILI-concern": 84,
+    "vNo-DILI-concern": 50,
+    "Ambiguous-DILI-concern": 43
+  },
+  "excluded_from_merged_benchmark": 1926,
+  "folds": 5,
+  "seed": 42,
+  "warning": "This is a new, smaller endpoint and must not be compared as if it were the broad 2,080-compound merged DILI task."
+}

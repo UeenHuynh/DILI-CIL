@@ -163,6 +163,19 @@ Nguồn dữ liệu tiềm năng gồm ChEMBL/BindingDB/PubChem BioAssay cho bio
 assay panels, và các nguồn drug-target/pathway có license phù hợp. Mỗi nguồn phải được ghi version,
 license, ngày tải và quy tắc mapping.
 
+### Trạng thái triển khai hiện tại (2026-07)
+
+- **Hoàn tất, kết quả âm/không đủ bằng chứng để chọn:** ChEMBL CYP và BSEP. Fusion với PaDEL
+  chỉ dao động khoảng +0.001 đến +0.004 AUC giữa các fold, không nhất quán và không có ý nghĩa
+  trong paired fold check. Dừng tuning các nhánh này để tránh selection bias.
+- **Hoàn tất, kết quả trung tính:** ChemBERTa-77M frozen embedding. Đây vẫn là representation
+  của cấu trúc, không phải modality mới; fusion không cho gain đáng tin cậy.
+- **Pending:** EPA CTX Exposure API (`ccte-api-exposure`). Chỉ tiếp tục nếu có API key và có lý
+  do khoa học rõ ràng cho exposure feature; không phải thay thế cho assay mitochondrial.
+- **Vòng tiếp theo:** ToxCast/invitrodb v4.3, giới hạn chỉ endpoint **mitochondrial function**.
+  Dùng summary/database download công khai thay vì mở rộng nhiều nguồn cùng lúc; tạo coverage
+  report trước, rồi mới quyết định có làm feature/fusion hay dừng.
+
 ### 2.3 Những feature không được dùng làm predictive input
 
 Không dùng để train/test trên cùng endpoint:

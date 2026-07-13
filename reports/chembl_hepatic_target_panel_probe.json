@@ -1,0 +1,63 @@
+{
+  "source": "ChEMBL REST API",
+  "api_root": "https://www.ebi.ac.uk/chembl/api/data",
+  "retrieved_at_utc": "2026-07-13T06:31:11.296155+00:00",
+  "selection_policy": "Fixed human hepatic target/off-target panel chosen before DILI labels; exact standard InChIKey molecule mapping.",
+  "panel": {
+    "pxr_nr1i2": {
+      "uniprot_accession": "O75469",
+      "chembl_target_id": "CHEMBL3401",
+      "pref_name": "Pregnane X receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "car_nr1i3": {
+      "uniprot_accession": "Q14994",
+      "chembl_target_id": "CHEMBL5503",
+      "pref_name": "Constitutive androstane receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "fxr_nr1h4": {
+      "uniprot_accession": "Q96RI1",
+      "chembl_target_id": "CHEMBL2047",
+      "pref_name": "Farnesoid X receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "ahr": {
+      "uniprot_accession": "P35869",
+      "chembl_target_id": "CHEMBL3201",
+      "pref_name": "Aryl hydrocarbon receptor",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    },
+    "ppara": {
+      "uniprot_accession": "Q07869",
+      "chembl_target_id": "CHEMBL239",
+      "pref_name": "Peroxisome proliferator-activated receptor alpha",
+      "target_type": "SINGLE PROTEIN",
+      "organism": "Homo sapiens"
+    }
+  },
+  "sample_size": 100,
+  "seed": 42,
+  "molecule_mapping": {
+    "completed_cache_dir": "data/external/chembl_cyp_raw_batches",
+    "used_completed_cache": true,
+    "unique_inchikeys_in_completed_cache": 1685
+  },
+  "coverage": {
+    "chembl_molecule_matched": 78,
+    "any_panel_activity": 35,
+    "per_target_compounds": {
+      "pxr_nr1i2": 33,
+      "car_nr1i3": 1,
+      "fxr_nr1h4": 6,
+      "ahr": 2,
+      "ppara": 3
+    },
+    "raw_activity_rows": 114
+  },
+  "next_gate": "Proceed to full collector only if panel coverage is materially higher than sparse ToxCast assay coverage and target resolution is unique."
+}
