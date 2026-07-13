@@ -1,0 +1,19 @@
+{
+  "input": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+  "output": "data/external/compound_mapping.csv",
+  "rows": 2080,
+  "identity_status_counts": {
+    "matched_inchikey": 2078,
+    "valid_no_inchikey": 2
+  },
+  "canonical_matches_input": 2079,
+  "canonical_differs_from_input": 1,
+  "unique_inchikey": 2066,
+  "duplicated_inchikey_rows": 24,
+  "missing_inchikey": 2,
+  "external_match_status_counts": {
+    "unique_inchikey": 2054,
+    "ambiguous_inchikey": 24,
+    "no_inchikey": 2
+  }
+}

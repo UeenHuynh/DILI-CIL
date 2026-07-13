@@ -1,0 +1,13 @@
+{
+  "model": ".cache/ChemBERTa-77M-MLM",
+  "requested_revision": "main",
+  "resolved_commit": null,
+  "pooling": "attention-mask mean pooling of last_hidden_state",
+  "max_length": 256,
+  "embedding_shape": [
+    2080,
+    384
+  ],
+  "input": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+  "input_sha256": "e4318c380b3afe1ea6796faebf90064b86605bd1cc53d342b28011680bfd72d3"
+}

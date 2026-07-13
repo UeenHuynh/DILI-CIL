@@ -142,6 +142,14 @@ Quy tắc:
 
 ### 2.2 Nhóm external feature nên ưu tiên
 
+**Giới hạn phạm vi bắt buộc:** Phase 2/3 chỉ triển khai và đánh giá **một** nhóm cơ chế trong
+mỗi vòng thí nghiệm. Ưu tiên bắt đầu bằng CYP, BSEP hoặc mitochondrial toxicity — chọn nhóm nào có
+coverage và mapping đáng tin nhất sau Phase 2.1. Không thu thập cả sáu nhóm cùng lúc: mapping,
+chuẩn hoá assay, leakage audit và missingness sẽ trở nên không kiểm soát được.
+
+Chỉ mở rộng sang nhóm tiếp theo khi nhóm đầu tiên đã có coverage report, leakage audit và ablation
+fusion hoàn chỉnh, dù kết quả của nó là dương hay âm.
+
 | Nhóm | Ví dụ feature | Lý do sinh học | Cảnh báo |
 |---|---|---|---|
 | Target/off-target | protein target, affinity bin, pathway membership | Cơ chế thuốc và off-target có thể liên quan tổn thương gan | Target coverage không đồng đều |
@@ -188,6 +196,9 @@ Assay data sẽ rất thưa. Không điền `0` cho “không có dữ liệu”
 
 Ít nhất một feature group có coverage đủ lớn, provenance rõ và không có leakage. Nếu coverage chỉ
 10–20% hoặc match mơ hồ nhiều, không nên dùng làm headline experiment.
+
+Không bắt đầu một nhóm external feature thứ hai trước khi hoàn thành XGBoost fusion đơn giản và
+ablation cho nhóm đầu tiên.
 
 ---
 
@@ -261,6 +272,25 @@ Một compound có thể chỉ có DILI label, chỉ có assay label, hoặc có
 
 ## Phase 5 — Làm sạch label và định nghĩa endpoint
 
+### Audit đã có trong repo: tái dùng trước, không làm lại từ đầu
+
+Phần lớn label audit cho broad merged benchmark đã được thực hiện. Phase 5 phải bắt đầu bằng cách
+đọc, kiểm tra tính còn hiệu lực và tái dùng các artefact hiện có thay vì tạo một conflict workflow
+mới:
+
+- `reports/label_conflict_resolution_README.md`: phương pháp canonicalization, internal conflicts,
+  FDA resolution, coverage và giới hạn của label policy;
+- `reports/label_conflict_resolution_evidence.csv`: bằng chứng ở cấp compound cho các conflict;
+- `reports/fda_crosscheck_matched.csv`, `reports/fda_crosscheck_disagreements.csv` và
+  `reports/fda_crosscheck_unmatched_no_fda_record.csv`;
+- `reports/dilist_crosscheck_matched.csv`, `reports/dilist_crosscheck_disagreements.csv` và
+  `reports/dilist_disagreements_with_dilirank2_thirdcheck.csv`.
+
+Việc mới của Phase 5 chỉ là: (1) đóng gói các quyết định này thành manifest/versioned label policy,
+(2) cập nhật audit khi thêm source hoặc endpoint mới, và (3) dựng benchmark high-confidence/gold
+subset tách biệt. Không lặp lại các lookup hoặc auto-correction đã có nếu source data và policy
+không thay đổi.
+
 ### Vấn đề hiện tại
 
 Merged dataset gồm nguồn có định nghĩa DILI khác nhau. DILIRank và DILIst có thể bất đồng do tiêu
@@ -326,11 +356,12 @@ Tăng sample size mà không làm endpoint trở nên mâu thuẫn hơn.
 
 1. Hoàn thành Phase 0 và B1/B2 của Phase 1.
 2. Thử chemical-pretrained frozen embeddings (B3/B4).
-3. Làm identity mapping và chọn **một** external group cơ chế, ưu tiên CYP/BSEP/mitochondrial
-   assays có coverage tốt.
+3. Làm identity mapping và chọn **chỉ một** external group cơ chế, ưu tiên CYP/BSEP/mitochondrial
+   assays có coverage tốt; hoàn thành coverage/leakage/fusion ablation của nhóm đó trước khi xem
+   xét bất kỳ nhóm thứ hai nào.
 4. Chạy XGBoost fusion đơn giản trước neural fusion.
 5. Nếu external fusion có tín hiệu, mới đầu tư multi-task/pretraining.
-6. Song song xây gold subset và FDA high-confidence benchmark để biết kết quả phụ thuộc label
+6. Song song tái dùng artefact label audit hiện có để xây gold subset và FDA high-confidence benchmark để biết kết quả phụ thuộc label
    policy đến mức nào.
 7. Chỉ sau khi pipeline ổn định mới mở rộng thêm source labels.
 

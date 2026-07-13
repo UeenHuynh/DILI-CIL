@@ -1,0 +1,23 @@
+{
+  "benchmark": "merged_v1",
+  "created_at_utc": "2026-07-12T16:58:48.623509+00:00",
+  "git_commit": "974e90b2ebb3971d59ff65ce35f8913c0ff323cd",
+  "input": {
+    "path": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+    "sha256": "e4318c380b3afe1ea6796faebf90064b86605bd1cc53d342b28011680bfd72d3",
+    "rows": 2080,
+    "unique_mol_id": 2080,
+    "unique_canonical_smiles": 2080,
+    "label_counts": {
+      "0": 837,
+      "1": 1243
+    }
+  },
+  "split_policy": {
+    "folds": 5,
+    "seed": 42,
+    "random": "data/splits/random_cv5_seed42.csv",
+    "scaffold": "data/splits/scaffold_cv5_seed42.csv",
+    "scaffold_definition": "RDKit Bemis-Murcko; acyclic compounds grouped by canonical SMILES"
+  }
+}

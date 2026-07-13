@@ -1,0 +1,24 @@
+{
+  "model": "XGBoost Morgan1024+MACCS166",
+  "split_file": "data/splits/random_cv5_seed42.csv",
+  "n_compounds": 2080,
+  "n_features": 1190,
+  "auc_mean": 0.7668799828511873,
+  "auc_std": 0.020087361600023536,
+  "oof_auc": 0.7665685304851734,
+  "parameters": {
+    "data": "features/merged_dili_padel_fingerprints_16092_ml_ready.csv",
+    "splits": "data/splits/random_cv5_seed42.csv",
+    "output_dir": "manuscript/experiments/xgb_morgan_maccs_cv",
+    "smiles_col": "canon",
+    "label_col": "label",
+    "id_col": "mol_id",
+    "seed": 42,
+    "n_estimators": 500,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.5,
+    "n_jobs": 4
+  }
+}

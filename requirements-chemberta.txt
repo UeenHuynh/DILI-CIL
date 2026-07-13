@@ -1,0 +1,6 @@
+# Optional dependencies for the frozen chemical-pretrained embedding experiment.
+# Install after activating the project's `dili-cil` Conda environment.
+torch
+transformers
+huggingface_hub
+safetensors

@@ -1,0 +1,22 @@
+{
+  "source": "ChEMBL REST API",
+  "api_root": "https://www.ebi.ac.uk/chembl/api/data",
+  "retrieved_at_utc": "2026-07-12T17:56:00.135452+00:00",
+  "target": {
+    "chembl_id": "CHEMBL6020",
+    "name": "Human BSEP / ABCB11"
+  },
+  "rows": 2080,
+  "unique_inchikey_queried": 2054,
+  "batch_count": 83,
+  "match_status_counts": {
+    "matched": 1685,
+    "no_chembl_molecule": 369,
+    "ambiguous_inchikey": 24,
+    "no_inchikey": 2
+  },
+  "bsep_activity_count": 759,
+  "bsep_activity_rate": 0.36490384615384613,
+  "raw_activity_rows": 1436,
+  "missingness_policy": "No match/no activity remains missing in pChEMBL columns; bsep_missing is retained for train-fold imputation."
+}

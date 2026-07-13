@@ -1,0 +1,19 @@
+{
+  "source": "ChEMBL REST API",
+  "api_root": "https://www.ebi.ac.uk/chembl/api/data",
+  "queried_at_utc": "2026-07-12T17:42:49.673267+00:00",
+  "target": {
+    "chembl_id": "CHEMBL6020",
+    "name": "Human bile salt export pump (ABCB11)"
+  },
+  "eligible_unique_inchikey": 2054,
+  "sample_size": 100,
+  "cache_hits": 0,
+  "query_status_counts": {
+    "matched": 78,
+    "no_chembl_molecule": 22
+  },
+  "bsep_activity_count": 39,
+  "bsep_activity_rate": 0.39,
+  "decision_rule": "Only build a full BSEP collector if coverage is adequate and request errors are low."
+}
