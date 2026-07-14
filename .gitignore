@@ -2,6 +2,13 @@
 .cache/
 __pycache__/
 *.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+wandb/
+lightning_logs/
+runs/
 
 # Downloaded external databases, API caches and raw assay responses.
 data/external/*_raw_batches/
@@ -12,11 +19,15 @@ data/external/toxcast_v43/
 data/external/*_mc5_rows.csv
 data/external/*_identity_mapping.csv
 data/external/*_endpoint_catalog.csv
+data/external/*.zip
+data/external/*.xlsx
+data/external/*.parquet
 
 # Rebuildable generated feature matrices and pretrained embedding arrays.
 features/external_*.csv
 features/*_embeddings.npz
 features/*_embeddings.metadata.json
+features/*_embeddings.npy
 features/fda_vmost_vs_vno_padel_16092.csv
 features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv
 
@@ -24,3 +35,6 @@ features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv
 manuscript/experiments/*/
 features/model_results/*.joblib
 features/model_results/*_predictions.csv
+features/model_results/*.pt
+features/model_results/*.pth
+features/model_results/*.ckpt

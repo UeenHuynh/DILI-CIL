@@ -13,8 +13,8 @@
 
 \author{
 Draft prepared with assistance from Claude (Anthropic) \\
-\textit{Working draft --- Introduction, Related Work, and Methods are complete;} \\
-\textit{Results/Discussion await execution of the proposed model (see TODO markers).}
+\textit{Working draft --- results include frozen-split and fair-CV experiments;} \\
+\textit{LLM-evidence and continual-learning components remain future work (see TODO markers).}
 }
 
 \date{\today}
@@ -447,6 +447,57 @@ hypothesis of Section~\ref{sec:dataset}: when a sizable fraction of training lab
 from differently curated sources, weaker auxiliary modalities (graph, sequence) appear to
 contribute noise rather than complementary signal to the ensemble, whereas on a single
 coherently-labeled benchmark they contribute a small but genuine complementary signal.
+
+\subsection{Fair Multi-View Evaluation after Removing \texttt{vLess} and \texttt{Ambiguous}}
+\label{sec:fair_multiview}
+As a secondary analysis, we removed only the FDA \texttt{vLess} and \texttt{Ambiguous} cases
+and retained every other compound and label, producing a 1{,}953-compound dataset (1{,}138
+positive and 815 negative). This is not a replacement for the full merged benchmark; it is a
+clearly labelled sensitivity analysis with the same broad multi-source endpoint. We used a frozen
+stratified five-fold split. Within each outer training fold, median imputation and standardization
+of PaDEL descriptors, the character vocabulary for SMILES, neural checkpoint selection, and the
+logistic stacking model were fit using only an inner training/validation partition. The outer test
+fold was predicted once.
+
+Table~\ref{tab:fair_multiview} adds two representation-learning tests and a four-view ensemble.
+The MFE-CNN is a fair adaptation of the fingerprint-embedded CNN of
+\citet{nguyenvocnn2020}: it embeds the active indexes of a Morgan-2048 fingerprint and applies a
+two-dimensional convolution. The PaDEL-MLP is a supervised 128-dimensional bottleneck classifier;
+it was included before attempting a higher-capacity autoencoder, because the number of training
+compounds per fold is small relative to the descriptor dimension. The stacked model combines
+PaDEL-XGBoost, Morgan+MACCS-XGBoost, AttRNN, and PaDEL-MLP probabilities with a logistic model
+trained only on the inner validation predictions.
+
+\begin{table}[h]
+\centering
+\caption{Fair five-fold evaluation on the 1{,}953-compound dataset after removing only FDA
+\texttt{vLess} and \texttt{Ambiguous} cases. Values are mean outer-fold AUC $\pm$ standard
+deviation; OOF is the pooled out-of-fold AUC.}
+\label{tab:fair_multiview}
+\begin{tabular}{lcc}
+\toprule
+Model & Outer-fold AUC & OOF AUC \\
+\midrule
+Morgan fingerprint-embedded CNN (MFE-CNN) & $0.6882 \pm 0.0235$ & 0.6655 \\
+PaDEL-XGBoost & $0.7614 \pm 0.0186$ & 0.7614 \\
+Morgan+MACCS-XGBoost & $0.7573 \pm 0.0163$ & 0.7564 \\
+AttRNN & $0.6575 \pm 0.0164$ & 0.6524 \\
+PaDEL-MLP (128-d bottleneck) & $0.7369 \pm 0.0110$ & 0.7330 \\
+Equal-probability ensemble & $0.7648 \pm 0.0155$ & 0.7631 \\
+Logistic stacked ensemble & $\mathbf{0.7671 \pm 0.0152}$ & \textbf{0.7665} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The logistic stacker gains 0.0050 pooled AUC over the PaDEL-XGBoost branch in this matched
+experiment, but this is not a reliable improvement: a paired bootstrap confidence interval for
+the OOF AUC difference is $[-0.0022, 0.0128]$. The sequence model and the MFE-CNN are substantially
+weaker than the tree baseline, while the bottleneck MLP contributes at most a small complementary
+signal. Thus, neither a high-capacity learned fingerprint embedding nor fair multi-view stacking
+supports a claim of improved generalization on this broad endpoint. These results are not directly
+comparable with the earlier 2{,}080-compound legacy ensemble rows in
+Table~\ref{tab:full_baselines}, because both the dataset and the leakage-controlled selection
+protocol differ.
 
 \subsection{Root-Cause Analysis of the Original-vs-Merged Performance Gap}
 \label{sec:rootcause}

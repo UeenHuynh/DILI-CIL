@@ -91,6 +91,33 @@ Không modality nào hiện đủ coverage/chất lượng để tuyên bố c�
 
 Single split dùng inner 3-fold trên 80% train để chọn `medium_baseline`; test 20% không tham gia selection. Nó là kết quả hợp lệ cho split này, nhưng không supersede CV: inner-CV mean chỉ 0.7402 và single test split có thể thuận lợi hơn average.
 
+### Representation learning và fair ensemble trên biến thể 1,953 mẫu
+
+Hai thí nghiệm sau dùng cùng frozen random 5-fold split
+`data/splits/merged_without_fda_vless_ambiguous_cv5_seed42.csv`. Trong mỗi outer fold,
+checkpoint neural chỉ được chọn trên một validation split stratified lấy từ outer-train;
+outer-test được dự đoán đúng một lần.
+
+| Thí nghiệm | Mean outer-fold AUC ± SD | OOF AUC | Kết luận |
+|---|---:|---:|---|
+| MFE-CNN Morgan fingerprint embedding | 0.6882 ± 0.0235 | 0.6655 | 23.98M parameter; best checkpoint là epoch 1 ở cả 5 fold, cho thấy overfit rất sớm |
+| PaDEL-XGBoost trong ensemble run | 0.7614 ± 0.0186 | 0.7614 | Strongest base model của run này |
+| Morgan+MACCS-XGBoost | 0.7573 ± 0.0163 | 0.7564 | Không hơn PaDEL |
+| AttRNN SMILES | 0.6575 ± 0.0164 | 0.6524 | Tín hiệu yếu sau khi bỏ test-fold early stopping |
+| PaDEL-MLP bottleneck 128-d | 0.7369 ± 0.0110 | 0.7330 | Kém XGBoost; chưa có lý do để tăng lên autoencoder lớn |
+| Equal-probability ensemble | 0.7648 ± 0.0155 | 0.7631 | Gain nhỏ |
+| Logistic stacked ensemble | **0.7671 ± 0.0152** | **0.7665** | Tăng OOF 0.0050 so với PaDEL branch, chưa ổn định |
+
+- `scripts/39_mfe_cnn_fair_cv.py`: chuyển Morgan-2048 active-bit index thành sequence 220 token,
+  embedding 220-d và Conv2D theo Nguyen-Vo et al.; khác paper ở chỗ không dùng test fold để chọn epoch.
+- `scripts/40_fair_multiview_ensemble_cv.py`: stack PaDEL-XGBoost, Morgan+MACCS-XGBoost,
+  AttRNN và PaDEL-MLP bằng logistic model fit duy nhất trên inner-validation prediction.
+- Paired bootstrap 95% CI của chênh lệch OOF `logistic stack - PaDEL-XGBoost` là
+  `[-0.0022, 0.0128]`; vì chứa 0, không tuyên bố ensemble cải thiện thật.
+- Artefact kết quả nhỏ được lưu cùng source: `manuscript/experiments/mfe_cnn_fair_cv/` và
+  `manuscript/experiments/fair_multiview_ensemble_cv/` (mỗi thư mục gồm `summary.json` và
+  `fold_results.csv`). OOF predictions lớn hơn vẫn được giữ local và không version-control.
+
 ## So sánh với DeepGPT và Wang/DMFPGA
 
 Kết quả AUC cao trong paper/source benchmark không thể so trực tiếp với broad merged 5-fold benchmark.

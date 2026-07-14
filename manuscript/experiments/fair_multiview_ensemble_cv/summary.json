@@ -1,0 +1,60 @@
+{
+  "model": "Fair PaDEL-XGB + Morgan/MACCS-XGB + AttRNN + PaDEL-MLP ensemble",
+  "split_file": "data/splits/merged_without_fda_vless_ambiguous_cv5_seed42.csv",
+  "n_compounds": 1953,
+  "n_padel_features": 16092,
+  "metrics": {
+    "padel_xgb": {
+      "auc_mean": 0.7614376709591063,
+      "auc_std": 0.018594792217628338,
+      "oof_auc": 0.7614305584008108
+    },
+    "morgan_maccs_xgb": {
+      "auc_mean": 0.7572805761058141,
+      "auc_std": 0.01625285304004434,
+      "oof_auc": 0.7563651654500954
+    },
+    "attrnn": {
+      "auc_mean": 0.6574888326868359,
+      "auc_std": 0.016395182376078364,
+      "oof_auc": 0.6524011558325338
+    },
+    "padel_mlp": {
+      "auc_mean": 0.7369222595690872,
+      "auc_std": 0.010957600477568103,
+      "oof_auc": 0.7330091539348982
+    },
+    "equal_mean": {
+      "auc_mean": 0.764784308816689,
+      "auc_std": 0.015534380510073366,
+      "oof_auc": 0.7631265701316484
+    },
+    "logistic_stack": {
+      "auc_mean": 0.7670800504680528,
+      "auc_std": 0.015184106166210472,
+      "oof_auc": 0.7664679180997769
+    }
+  },
+  "parameters": {
+    "data": "features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv",
+    "splits": "data/splits/merged_without_fda_vless_ambiguous_cv5_seed42.csv",
+    "output_dir": "manuscript/experiments/fair_multiview_ensemble_cv",
+    "smiles_col": "canon",
+    "label_col": "label",
+    "id_col": "mol_id",
+    "seed": 42,
+    "validation_fraction": 0.15,
+    "xgb_estimators": 500,
+    "xgb_depth": 6,
+    "xgb_learning_rate": 0.05,
+    "xgb_n_jobs": 8,
+    "epochs": 50,
+    "patience": 8,
+    "batch_size": 64,
+    "mlp_hidden": 512,
+    "mlp_latent": 128,
+    "device": "cuda"
+  },
+  "evaluation_protocol": "Frozen outer CV. Imputer/scaler/vocabulary fit on outer-fit subset only; neural checkpoints and logistic stacker fit from the validation subset of outer train only; outer test is predicted once.",
+  "note": "PaDEL-MLP is a supervised bottleneck classifier. A denoising autoencoder is intentionally deferred until this simpler neural view demonstrates signal."
+}
