@@ -1,0 +1,23 @@
+{
+  "source": "ChEMBL REST API",
+  "retrieved_at_utc": "2026-07-15T10:21:31.115148+00:00",
+  "targets": {
+    "pxr_nr1i2": "CHEMBL3401",
+    "car_nr1i3": "CHEMBL5503",
+    "fxr_nr1h4": "CHEMBL2047",
+    "ahr": "CHEMBL3201",
+    "ppara": "CHEMBL239"
+  },
+  "rows": 2080,
+  "mapped_compounds": 1685,
+  "any_panel_activity": 662,
+  "per_target_activity": {
+    "pxr_nr1i2": 627,
+    "car_nr1i3": 34,
+    "fxr_nr1h4": 96,
+    "ahr": 18,
+    "ppara": 44
+  },
+  "raw_activity_rows": 2228,
+  "missingness_policy": "No activity evidence remains missing rather than being treated as an inactive target assay."
+}

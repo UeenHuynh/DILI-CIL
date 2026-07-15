@@ -1,0 +1,36 @@
+{
+  "schema": {
+    "xenobiotic_metabolism": [
+      "cyp1a2",
+      "cyp2c9",
+      "cyp2d6",
+      "cyp3a4",
+      "pxr_nr1i2",
+      "car_nr1i3",
+      "ahr"
+    ],
+    "bile_acid_transport": [
+      "bsep",
+      "fxr_nr1h4"
+    ],
+    "lipid_mitochondrial_homeostasis": [
+      "ppara",
+      "toxcast_mito"
+    ]
+  },
+  "rows": 2080,
+  "features": [
+    "kg_xenobiotic_metabolism_active_target_count",
+    "kg_xenobiotic_metabolism_any_evidence",
+    "kg_xenobiotic_metabolism_evidence_fraction",
+    "kg_bile_acid_transport_active_target_count",
+    "kg_bile_acid_transport_any_evidence",
+    "kg_bile_acid_transport_evidence_fraction",
+    "kg_lipid_mitochondrial_homeostasis_active_target_count",
+    "kg_lipid_mitochondrial_homeostasis_any_evidence",
+    "kg_lipid_mitochondrial_homeostasis_evidence_fraction",
+    "kg_total_active_target_count",
+    "kg_total_pathways_with_evidence"
+  ],
+  "note": "Fixed pathway graph schema; features are evidence aggregates, no DILI label included."
+}

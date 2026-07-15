@@ -1,0 +1,45 @@
+{
+  "name": "Source membership and external-agreement confidence metadata",
+  "n_compounds": 1953,
+  "confidence_policy": {
+    "both_external_agree": 1.0,
+    "one_external_agrees": 0.85,
+    "no_external_evidence": 0.65,
+    "external_disagrees": 0.4
+  },
+  "source_group_counts": {
+    "both": 1231,
+    "wang_only": 531,
+    "deepgpt_only": 191
+  },
+  "tier_counts": {
+    "no_external_evidence": 1444,
+    "one_external_agrees": 330,
+    "both_external_agree": 139,
+    "external_disagrees": 40
+  },
+  "tier_label_counts": {
+    "both_external_agree": {
+      "0": 40,
+      "1": 99
+    },
+    "external_disagrees": {
+      "0": 20,
+      "1": 20
+    },
+    "no_external_evidence": {
+      "0": 645,
+      "1": 799
+    },
+    "one_external_agrees": {
+      "0": 110,
+      "1": 220
+    }
+  },
+  "warning": "FDA/DILIst fields are provenance for weighting/audit only, never predictive inputs for DILI classification.",
+  "inputs": {
+    "benchmark": "features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv",
+    "fda": "reports/fda_crosscheck_matched.csv",
+    "dilist": "reports/dilist_crosscheck_matched.csv"
+  }
+}

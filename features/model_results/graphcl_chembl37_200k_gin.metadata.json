@@ -1,0 +1,147 @@
+{
+  "checkpoint": "features/model_results/graphcl_chembl37_200k_gin.pt",
+  "corpus": "data/external/chembl37/chembl37_unlabeled_inductive_200k.csv.gz",
+  "corpus_rows": 200000,
+  "corpus_sha256": "7b0ab1a602c29e140463b8be153a085e6f76af73e2e7552d961e6570c032a75b",
+  "history": [
+    {
+      "epoch": 1,
+      "contrastive_loss": 4.605332730066441
+    },
+    {
+      "epoch": 2,
+      "contrastive_loss": 4.13842764169054
+    },
+    {
+      "epoch": 3,
+      "contrastive_loss": 3.97396079231711
+    },
+    {
+      "epoch": 4,
+      "contrastive_loss": 3.8870760778636884
+    },
+    {
+      "epoch": 5,
+      "contrastive_loss": 3.8206659564581673
+    },
+    {
+      "epoch": 6,
+      "contrastive_loss": 3.7750459936878564
+    },
+    {
+      "epoch": 7,
+      "contrastive_loss": 3.744100645679952
+    },
+    {
+      "epoch": 8,
+      "contrastive_loss": 3.7200977491295855
+    },
+    {
+      "epoch": 9,
+      "contrastive_loss": 3.6932018943454907
+    },
+    {
+      "epoch": 10,
+      "contrastive_loss": 3.6780196711840225
+    },
+    {
+      "epoch": 11,
+      "contrastive_loss": 3.665445402150264
+    },
+    {
+      "epoch": 12,
+      "contrastive_loss": 3.6485383748398412
+    },
+    {
+      "epoch": 13,
+      "contrastive_loss": 3.6358684127592977
+    },
+    {
+      "epoch": 14,
+      "contrastive_loss": 3.6223326955000155
+    },
+    {
+      "epoch": 15,
+      "contrastive_loss": 3.6171022967609296
+    },
+    {
+      "epoch": 16,
+      "contrastive_loss": 3.6018638092538584
+    },
+    {
+      "epoch": 17,
+      "contrastive_loss": 3.5932316243496087
+    },
+    {
+      "epoch": 18,
+      "contrastive_loss": 3.585075399150019
+    },
+    {
+      "epoch": 19,
+      "contrastive_loss": 3.5715446130698902
+    },
+    {
+      "epoch": 20,
+      "contrastive_loss": 3.569572840200361
+    },
+    {
+      "epoch": 21,
+      "contrastive_loss": 3.5586403836984464
+    },
+    {
+      "epoch": 22,
+      "contrastive_loss": 3.552456221007325
+    },
+    {
+      "epoch": 23,
+      "contrastive_loss": 3.5445428687288327
+    },
+    {
+      "epoch": 24,
+      "contrastive_loss": 3.539382369926823
+    },
+    {
+      "epoch": 25,
+      "contrastive_loss": 3.5335842910630015
+    },
+    {
+      "epoch": 26,
+      "contrastive_loss": 3.5259257228783025
+    },
+    {
+      "epoch": 27,
+      "contrastive_loss": 3.522995652445137
+    },
+    {
+      "epoch": 28,
+      "contrastive_loss": 3.521829327049158
+    },
+    {
+      "epoch": 29,
+      "contrastive_loss": 3.518664399681189
+    },
+    {
+      "epoch": 30,
+      "contrastive_loss": 3.51082808160416
+    }
+  ],
+  "parameters": {
+    "corpus": "data/external/chembl37/chembl37_unlabeled_inductive_200k.csv.gz",
+    "output": "features/model_results/graphcl_chembl37_200k_gin.pt",
+    "metadata": "features/model_results/graphcl_chembl37_200k_gin.metadata.json",
+    "seed": 42,
+    "epochs": 30,
+    "batch_size": 512,
+    "workers": 8,
+    "hidden": 300,
+    "layers": 5,
+    "dropout": 0.1,
+    "projection_dim": 128,
+    "node_mask_rate": 0.15,
+    "edge_drop_rate": 0.15,
+    "temperature": 0.2,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "device": "cuda"
+  }
+}

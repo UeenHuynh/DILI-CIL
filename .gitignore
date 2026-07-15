@@ -22,12 +22,18 @@ data/external/*_endpoint_catalog.csv
 data/external/*.zip
 data/external/*.xlsx
 data/external/*.parquet
+data/external/mol2vec/
+data/external/chembl37/
+data/external/chembl_hepatic_target_raw_batches/
+data/external/openai_embedding_raw_batches/
 
 # Rebuildable generated feature matrices and pretrained embedding arrays.
 features/external_*.csv
 features/*_embeddings.npz
 features/*_embeddings.metadata.json
 features/*_embeddings.npy
+features/toxcast_*_pretrain.npz
+logs/unimol_tools_*.log
 features/fda_vmost_vs_vno_padel_16092.csv
 features/merged_dili_without_fda_vless_ambiguous_padel_16092.csv
 

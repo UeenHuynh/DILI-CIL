@@ -1,0 +1,3 @@
+# Install after the existing dili-cil environment has CUDA-enabled PyTorch.
+# PyG publishes matching wheels for supported PyTorch/CUDA combinations.
+torch-geometric>=2.6,<3
